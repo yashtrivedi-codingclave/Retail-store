@@ -149,3 +149,26 @@
     @apply font-sans;
   }
 }
+
+/* Force all Framer Motion animated elements visible in print / PDF export.
+   whileInView animations never fire in a screenshot or PDF capture because
+   the IntersectionObserver has no scroll events to react to. */
+@media print {
+  *,
+  *::before,
+  *::after {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Keep decorative blurs visible in print */
+  .blur-3xl,
+  .blur-xl,
+  .blur-sm {
+    filter: none !important;
+  }
+}
