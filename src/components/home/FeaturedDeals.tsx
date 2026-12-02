@@ -146,7 +146,7 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
                   layout={true}
                   className="min-w-0"
                 >
-                  <article className="group flex h-full flex-col overflow-hidden border border-brand-border bg-white transition-colors hover:border-brand-dark">
+                  <article className="group flex h-full flex-col overflow-hidden border border-brand-border bg-white transition-[border-color,box-shadow,translate] duration-300 hover:border-brand-dark hover:shadow-lg focus-within:border-brand-dark motion-safe:hover:-translate-y-1">
                     {/* Image */}
                     <div className="relative aspect-square overflow-hidden bg-brand-surface">
                       <Image
