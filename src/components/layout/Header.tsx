@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, Phone, Search, ChevronDown, X, Tag } from "lucide-react";
+import { Menu, Phone, Search, X, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
 import MobileNav from "./MobileNav";
@@ -22,7 +22,6 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [catOpen, setCatOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -35,136 +34,66 @@ export default function Header() {
       <header
         className={cn(
           "sticky top-0 z-40 bg-white transition-all duration-200",
-          scrolled ? "shadow-md py-2" : "py-3 border-b border-slate-100"
+          scrolled ? "shadow-md" : "border-b border-brand-border"
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-4">
+        {/* Main header row */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded"
+            className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded"
             aria-label="A1 Liquidation Bargain — Home"
           >
             <span
-              className="flex items-center justify-center w-9 h-9 rounded-lg bg-brand-navy text-white font-heading font-bold text-sm shrink-0"
+              className="flex items-center justify-center w-10 h-10 rounded bg-brand-dark text-white font-heading font-black text-sm shrink-0"
               aria-hidden="true"
             >
               A1
             </span>
-            <span className="font-heading font-bold text-brand-navy leading-tight hidden sm:block">
-              <span className="text-base block">A1 Liquidation</span>
-              <span className="text-xs font-medium text-brand-orange block -mt-0.5">
+            <span className="font-heading font-bold text-brand-dark leading-tight hidden sm:block">
+              <span className="text-[15px] block tracking-tight">A1 Liquidation</span>
+              <span className="text-[11px] font-semibold text-brand-orange block -mt-0.5 tracking-wide uppercase">
                 Bargain
               </span>
             </span>
           </Link>
 
-          {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1 ml-4 flex-1" aria-label="Main navigation">
-            <Link
-              href="/"
-              className="px-3 py-2 text-sm font-medium text-brand-text hover:text-brand-navy rounded-lg hover:bg-brand-bg transition-colors"
-            >
-              Home
-            </Link>
-            <Link
-              href="/shop"
-              className="px-3 py-2 text-sm font-medium text-brand-text hover:text-brand-navy rounded-lg hover:bg-brand-bg transition-colors"
-            >
-              Shop
-            </Link>
-
-            {/* Categories dropdown */}
-            <div className="relative" onMouseLeave={() => setCatOpen(false)}>
-              <button
-                className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-brand-text hover:text-brand-navy rounded-lg hover:bg-brand-bg transition-colors"
-                onMouseEnter={() => setCatOpen(true)}
-                onClick={() => setCatOpen((o) => !o)}
-                aria-haspopup="true"
-                aria-expanded={catOpen}
-              >
-                Categories
-                <ChevronDown
-                  className={cn(
-                    "w-3.5 h-3.5 transition-transform",
-                    catOpen && "rotate-180"
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-              {catOpen && (
-                <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-slate-200 rounded-xl shadow-lg py-2 z-50">
-                  {categoryLinks.map((cat) => (
-                    <Link
-                      key={cat.href}
-                      href={cat.href}
-                      className="block px-4 py-2 text-sm text-brand-text hover:bg-brand-bg hover:text-brand-navy transition-colors"
-                      onClick={() => setCatOpen(false)}
-                    >
-                      {cat.label}
-                    </Link>
-                  ))}
-                </div>
+          {/* Search bar — prominent center */}
+          <div className="flex-1 max-w-xl mx-auto hidden md:block">
+            <div
+              className={cn(
+                "flex items-center gap-2 border-2 rounded px-3 py-2 bg-brand-surface transition-all duration-200",
+                searchOpen
+                  ? "border-brand-orange"
+                  : "border-brand-border hover:border-brand-dark/30"
               )}
+            >
+              <Search className="w-4 h-4 text-brand-muted shrink-0" aria-hidden="true" />
+              <input
+                type="search"
+                placeholder="Search appliances…"
+                className="text-sm outline-none bg-transparent flex-1 placeholder:text-brand-muted"
+                aria-label="Search appliances"
+                onFocus={() => setSearchOpen(true)}
+                onBlur={() => setSearchOpen(false)}
+              />
             </div>
+          </div>
 
-            <Link
-              href="#bulk-buyers"
-              className="px-3 py-2 text-sm font-medium text-brand-text hover:text-brand-navy rounded-lg hover:bg-brand-bg transition-colors"
+          {/* Right actions */}
+          <div className="flex items-center gap-2 ml-auto md:ml-0">
+            <button
+              className="md:hidden p-2 rounded text-brand-muted hover:text-brand-dark transition-colors"
+              onClick={() => setSearchOpen(!searchOpen)}
+              aria-label="Toggle search"
             >
-              Bulk / Pallet Deals
-            </Link>
-            <Link
-              href="/about"
-              className="px-3 py-2 text-sm font-medium text-brand-text hover:text-brand-navy rounded-lg hover:bg-brand-bg transition-colors"
-            >
-              About
-            </Link>
-            <Link
-              href="/contact"
-              className="px-3 py-2 text-sm font-medium text-brand-text hover:text-brand-navy rounded-lg hover:bg-brand-bg transition-colors"
-            >
-              Contact
-            </Link>
-          </nav>
-
-          {/* Actions */}
-          <div className="flex items-center gap-2 ml-auto">
-            {/* Search */}
-            <div className="relative hidden sm:block">
-              {searchOpen ? (
-                <div className="flex items-center gap-2 border border-slate-200 rounded-lg px-3 py-1.5 bg-brand-bg">
-                  <Search className="w-4 h-4 text-brand-muted shrink-0" aria-hidden="true" />
-                  <input
-                    type="search"
-                    placeholder="Search appliances…"
-                    autoFocus
-                    className="text-sm outline-none bg-transparent w-44 placeholder:text-brand-muted"
-                    aria-label="Search appliances"
-                    onBlur={() => setSearchOpen(false)}
-                  />
-                  <button
-                    onClick={() => setSearchOpen(false)}
-                    className="text-brand-muted hover:text-brand-text"
-                    aria-label="Close search"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              ) : (
-                <button
-                  onClick={() => setSearchOpen(true)}
-                  className="p-2 rounded-lg hover:bg-brand-bg text-brand-muted hover:text-brand-navy transition-colors"
-                  aria-label="Open search"
-                >
-                  <Search className="w-5 h-5" />
-                </button>
-              )}
-            </div>
+              <Search className="w-5 h-5" />
+            </button>
 
             <a
               href="tel:+13343549888"
-              className="hidden md:flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-brand-navy border border-brand-navy/20 rounded-lg hover:bg-brand-navy hover:text-white transition-colors"
+              className="hidden md:flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-brand-dark border-2 border-brand-dark/20 rounded hover:border-brand-dark hover:bg-brand-dark hover:text-white transition-all duration-200"
               aria-label="Call us"
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
@@ -173,15 +102,14 @@ export default function Header() {
 
             <Button
               render={<Link href="/shop" />}
-              className="hidden sm:flex bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold gap-1.5 h-9"
+              className="hidden sm:flex bg-brand-orange hover:bg-brand-orange-dark text-white font-bold gap-1.5 h-9 rounded px-4 shadow-none"
             >
               <Tag className="w-4 h-4" aria-hidden="true" />
               Shop Deals
             </Button>
 
-            {/* Mobile menu button */}
             <button
-              className="lg:hidden p-2 rounded-lg hover:bg-brand-bg text-brand-text transition-colors"
+              className="lg:hidden p-2 rounded text-brand-dark transition-colors hover:bg-brand-surface"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
@@ -190,6 +118,50 @@ export default function Header() {
             </button>
           </div>
         </div>
+
+        {/* Mobile search bar */}
+        {searchOpen && (
+          <div className="md:hidden px-4 pb-3">
+            <div className="flex items-center gap-2 border-2 border-brand-orange rounded px-3 py-2 bg-brand-surface">
+              <Search className="w-4 h-4 text-brand-muted shrink-0" aria-hidden="true" />
+              <input
+                type="search"
+                placeholder="Search appliances…"
+                autoFocus
+                className="text-sm outline-none bg-transparent flex-1 placeholder:text-brand-muted"
+                aria-label="Search appliances"
+                onBlur={() => setSearchOpen(false)}
+              />
+              <button onClick={() => setSearchOpen(false)} className="text-brand-muted" aria-label="Close search">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Category nav strip */}
+        <nav
+          className="hidden lg:block bg-brand-dark border-t border-white/5"
+          aria-label="Category navigation"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-0 overflow-x-auto">
+            {categoryLinks.map((cat) => (
+              <Link
+                key={cat.href}
+                href={cat.href}
+                className="px-4 py-2.5 text-xs font-semibold text-white/70 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap border-r border-white/5 last:border-r-0"
+              >
+                {cat.label}
+              </Link>
+            ))}
+            <Link
+              href="#bulk-buyers"
+              className="ml-auto px-4 py-2.5 text-xs font-bold text-brand-orange hover:text-white transition-colors whitespace-nowrap"
+            >
+              Bulk / Pallet Deals →
+            </Link>
+          </div>
+        </nav>
       </header>
 
       <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} />

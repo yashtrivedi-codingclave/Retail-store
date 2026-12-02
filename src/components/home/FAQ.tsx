@@ -34,11 +34,11 @@ export default function FAQ() {
         >
           <h2
             id="faq-heading"
-            className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-3"
+            className="font-heading font-black text-brand-dark text-3xl sm:text-4xl mb-3"
           >
             Frequently Asked Questions
           </h2>
-          <p className="text-brand-muted text-lg">
+          <p className="text-brand-muted text-base">
             Everything you need to know before you shop.
           </p>
         </motion.div>
@@ -56,7 +56,7 @@ export default function FAQ() {
                 variants={shouldReduceMotion ? undefined : itemVariant}
               >
                 <AccordionItem value={`faq-${idx}`}>
-                  <AccordionTrigger className="text-brand-text font-medium text-left hover:text-brand-navy transition-colors">
+                  <AccordionTrigger className="text-brand-dark font-semibold text-left hover:text-brand-orange transition-colors">
                     {item.question}
                   </AccordionTrigger>
                   <AccordionContent>

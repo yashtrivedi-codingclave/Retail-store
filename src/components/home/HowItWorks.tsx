@@ -42,7 +42,7 @@ export default function HowItWorks() {
 
   return (
     <section
-      className="bg-brand-bg py-16 sm:py-20"
+      className="bg-brand-surface py-16 sm:py-20"
       aria-labelledby="how-it-works-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -55,11 +55,11 @@ export default function HowItWorks() {
         >
           <h2
             id="how-it-works-heading"
-            className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-3"
+            className="font-heading font-black text-brand-dark text-3xl sm:text-4xl mb-3"
           >
             How It Works
           </h2>
-          <p className="text-brand-muted text-lg max-w-xl mx-auto">
+          <p className="text-brand-muted text-base max-w-xl mx-auto">
             Three simple steps from our warehouse to your home — with real
             savings at every stage.
           </p>
@@ -90,20 +90,20 @@ export default function HowItWorks() {
                 whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
-                <div className="w-20 h-20 rounded-2xl bg-white shadow-md hover:shadow-xl transition-shadow duration-300 flex items-center justify-center group cursor-default">
+                <div className="w-20 h-20 rounded bg-white border border-brand-border shadow-sm hover:shadow-md hover:border-brand-orange/40 transition-all duration-300 flex items-center justify-center group cursor-default">
                   <Icon
                     className="w-9 h-9 text-brand-orange group-hover:scale-110 transition-transform duration-200"
                     aria-hidden="true"
                   />
                 </div>
                 <span
-                  className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-brand-navy text-white text-xs font-bold flex items-center justify-center ring-2 ring-brand-bg"
+                  className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-brand-dark text-white text-xs font-bold flex items-center justify-center ring-2 ring-brand-surface"
                   aria-hidden="true"
                 >
                   {step}
                 </span>
               </motion.div>
-              <h3 className="font-heading font-bold text-brand-navy text-xl mb-3">
+              <h3 className="font-heading font-bold text-brand-dark text-xl mb-3">
                 {title}
               </h3>
               <p className="text-brand-muted text-sm leading-relaxed max-w-xs">

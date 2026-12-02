@@ -1,43 +1,40 @@
 "use client";
 
 import { useState } from "react";
-import { X, Truck, Phone } from "lucide-react";
-import { cn } from "cn";
+import { X, Truck, Phone, Shield } from "lucide-react";
+
+const items = [
+  { icon: Truck, text: "Free Local Delivery Across Alabama" },
+  { icon: Phone, text: "Call: +1 (334) 354-9888", href: "tel:+13343549888" },
+  { icon: Shield, text: "Inspected & Tested Appliances" },
+];
 
 export default function TopBar() {
   const [dismissed, setDismissed] = useState(false);
-
   if (dismissed) return null;
 
   return (
-    <div className="bg-brand-navy text-white py-2 px-4 relative">
-      <div className="max-w-7xl mx-auto flex items-center justify-center gap-4 text-sm text-center flex-wrap">
-        <span className="flex items-center gap-1.5">
-          <Truck className="w-4 h-4 shrink-0" aria-hidden="true" />
-          Local Delivery Available Across Alabama
-        </span>
-        <span className="hidden sm:inline text-white/40" aria-hidden="true">
-          |
-        </span>
-        <span className="flex items-center gap-1.5">
-          <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <a
-            href="tel:+13343549888"
-            className="hover:underline font-medium"
-            aria-label="Call us at +1 334 354 9888"
-          >
-            Call: +1 (334) 354-9888
-          </a>
-        </span>
+    <div className="bg-brand-dark text-white py-2.5 px-4 relative">
+      <div className="max-w-7xl mx-auto flex items-center justify-center gap-6 flex-wrap">
+        {items.map(({ icon: Icon, text, href }, i) => (
+          <span key={i} className="flex items-center gap-2 text-xs font-medium">
+            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-brand-orange shrink-0">
+              <Icon className="w-3 h-3 text-white" aria-hidden="true" />
+            </span>
+            {href ? (
+              <a href={href} className="hover:text-brand-orange transition-colors">
+                {text}
+              </a>
+            ) : (
+              <span className="text-white/80">{text}</span>
+            )}
+          </span>
+        ))}
       </div>
       <button
         onClick={() => setDismissed(true)}
-        className={cn(
-          "absolute right-3 top-1/2 -translate-y-1/2",
-          "sm:hidden p-1 rounded hover:bg-white/10 transition-colors",
-          "focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/50"
-        )}
-        aria-label="Dismiss announcement"
+        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+        aria-label="Dismiss announcement bar"
       >
         <X className="w-3.5 h-3.5" />
       </button>

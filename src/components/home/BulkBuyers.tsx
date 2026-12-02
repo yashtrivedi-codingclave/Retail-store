@@ -23,7 +23,7 @@ export default function BulkBuyers() {
   return (
     <section
       id="bulk-buyers"
-      className="bg-brand-navy py-16 sm:py-20 relative overflow-hidden"
+      className="bg-brand-dark py-16 sm:py-20 relative overflow-hidden"
       aria-labelledby="bulk-heading"
     >
       {/* Background decorative orbs */}
@@ -92,7 +92,7 @@ export default function BulkBuyers() {
         >
           <Button
             render={<a href="mailto:a1liquidationbargain@gmail.com?subject=Bulk%20Pricing%20Inquiry" aria-label="Request bulk pricing via email" />}
-            className="bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold h-12 px-8 text-base gap-2 shadow-lg shadow-brand-orange/30 hover:shadow-brand-orange/50 transition-all duration-200"
+            className="bg-brand-orange hover:bg-brand-orange-dark text-white font-bold h-12 px-8 text-base gap-2 rounded shadow-none transition-all duration-200"
           >
             <Mail className="w-4 h-4" aria-hidden="true" />
             Request Bulk Pricing
@@ -100,7 +100,7 @@ export default function BulkBuyers() {
           <Button
             render={<a href="tel:+13343549888" aria-label="Call to discuss bulk orders" />}
             variant="outline"
-            className="border-white/30 text-white hover:bg-white hover:text-brand-navy h-12 px-8 text-base gap-2 font-semibold transition-all duration-200"
+            className="border-2 border-white/30 text-white hover:bg-white hover:text-brand-dark h-12 px-8 text-base gap-2 font-bold rounded transition-all duration-200"
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
             Call +1 (334) 354-9888

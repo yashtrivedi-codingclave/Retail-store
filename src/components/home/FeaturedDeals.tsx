@@ -80,13 +80,16 @@ export default function FeaturedDeals() {
           viewport={viewport}
         >
           <div>
-            <h2
-              id="deals-heading"
-              className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-2"
-            >
-              🔥 Hot Deals This Week
-            </h2>
-            <p className="text-brand-muted">
+            <div className="flex items-center gap-3 mb-1">
+              <div className="w-1 h-7 bg-brand-orange rounded-full shrink-0" aria-hidden="true" />
+              <h2
+                id="deals-heading"
+                className="font-heading font-black text-brand-dark text-3xl sm:text-4xl"
+              >
+                Hot Deals This Week
+              </h2>
+            </div>
+            <p className="text-brand-muted pl-4">
               Fresh inventory — prices updated weekly
             </p>
           </div>
@@ -115,8 +118,8 @@ export default function FeaturedDeals() {
               className={cn(
                 "px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200",
                 activeFilter === f
-                  ? "bg-brand-navy text-white border-brand-navy shadow-sm"
-                  : "border-slate-200 text-brand-text hover:border-brand-navy hover:text-brand-navy"
+                  ? "bg-brand-dark text-white border-brand-dark shadow-sm"
+                  : "border-brand-border text-brand-text hover:border-brand-dark hover:text-brand-dark"
               )}
               aria-pressed={activeFilter === f}
             >
@@ -148,7 +151,7 @@ export default function FeaturedDeals() {
                     layout={!shouldReduceMotion}
                     className="w-64 sm:w-auto shrink-0 sm:shrink"
                   >
-                    <article className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col h-full overflow-hidden group">
+                    <article className="bg-white rounded border border-brand-border hover:border-brand-orange/40 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full overflow-hidden group">
                       {/* Image */}
                       <div className="relative aspect-square overflow-hidden bg-slate-50">
                         <Image
@@ -209,14 +212,14 @@ export default function FeaturedDeals() {
                           <Button
                             render={<Link href={`/shop/${product.slug}`} />}
                             variant="outline"
-                            className="flex-1 h-9 text-xs font-semibold border-brand-navy/20 text-brand-navy hover:bg-brand-navy hover:text-white transition-all duration-200"
+                            className="flex-1 h-9 text-xs font-bold border-2 border-brand-dark/20 text-brand-dark hover:bg-brand-dark hover:text-white rounded transition-all duration-200"
                           >
                             <Eye className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
                             View Details
                           </Button>
                           <Button
                             render={<a href="tel:+13343549888" />}
-                            className="flex-1 h-9 text-xs font-semibold bg-brand-orange hover:bg-brand-orange-dark text-white transition-all duration-200"
+                            className="flex-1 h-9 text-xs font-bold bg-brand-orange hover:bg-brand-orange-dark text-white rounded transition-all duration-200"
                           >
                             <Phone className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
                             Call to Order

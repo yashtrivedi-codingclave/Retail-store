@@ -33,7 +33,7 @@ export default function Testimonials() {
 
   return (
     <section
-      className="bg-brand-bg py-16 sm:py-20"
+      className="bg-brand-surface py-16 sm:py-20"
       aria-labelledby="testimonials-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -46,7 +46,7 @@ export default function Testimonials() {
         >
           <h2
             id="testimonials-heading"
-            className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-3"
+            className="font-heading font-black text-brand-dark text-3xl sm:text-4xl mb-3"
           >
             What Our Customers Say
           </h2>
@@ -74,19 +74,19 @@ export default function Testimonials() {
                   key={t.name}
                   className="basis-full sm:basis-1/2 lg:basis-1/3"
                 >
-                  <article className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 h-full flex flex-col gap-4">
+                  <article className="bg-white rounded p-6 border border-brand-border hover:border-brand-orange/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 h-full flex flex-col gap-4">
                     <StarRating rating={t.rating} />
                     <blockquote className="text-brand-text text-sm leading-relaxed flex-1 italic">
                       &ldquo;{t.quote}&rdquo;
                     </blockquote>
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-brand-navy/10 flex items-center justify-center shrink-0">
-                        <span className="font-heading font-bold text-brand-navy text-xs">
+                      <div className="w-8 h-8 rounded-full bg-brand-orange flex items-center justify-center shrink-0">
+                        <span className="font-heading font-bold text-white text-xs">
                           {t.name[0]}
                         </span>
                       </div>
                       <div>
-                        <p className="font-heading font-semibold text-brand-navy text-sm">
+                        <p className="font-heading font-bold text-brand-dark text-sm">
                           {t.name}
                         </p>
                         <p className="text-xs text-brand-muted">{t.city}</p>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, Truck, Shield, RotateCcw, Star } from "lucide-react";
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -25,72 +25,74 @@ function TikTokIcon({ className }: { className?: string }) {
   );
 }
 
-function YoutubeIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-    </svg>
-  );
-}
+const trustItems = [
+  { icon: Truck, text: "Free Local Delivery" },
+  { icon: Shield, text: "Inspected & Tested" },
+  { icon: RotateCcw, text: "Return Policy" },
+  { icon: Star, text: "5,000+ Happy Customers" },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-navy text-white" role="contentinfo">
+    <footer className="bg-brand-dark text-white" role="contentinfo">
+      {/* Trust bar */}
+      <div className="border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+          {trustItems.map(({ icon: Icon, text }) => (
+            <div key={text} className="flex items-center gap-2.5">
+              <span className="flex items-center justify-center w-8 h-8 rounded-full bg-brand-orange shrink-0">
+                <Icon className="w-4 h-4 text-white" aria-hidden="true" />
+              </span>
+              <span className="text-sm font-semibold text-white/80">{text}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Main footer content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Col 1: Brand */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/10 text-white font-heading font-bold text-sm">
+            <div className="flex items-center gap-2.5 mb-5">
+              <span className="flex items-center justify-center w-10 h-10 rounded bg-brand-orange text-white font-heading font-black text-sm shrink-0">
                 A1
               </span>
               <div>
-                <p className="font-heading font-bold text-base leading-tight">
+                <p className="font-heading font-black text-base leading-tight tracking-tight">
                   A1 Liquidation Bargain
                 </p>
-                <p className="text-xs text-white/60">by Ascent Groups LLC</p>
+                <p className="text-xs text-brand-orange font-semibold uppercase tracking-widest mt-0.5">
+                  by Ascent Groups LLC
+                </p>
               </div>
             </div>
-            <p className="text-sm text-white/70 leading-relaxed mb-5">
+            <p className="text-sm text-white/60 leading-relaxed mb-5">
               Brand-name home appliances at liquidation prices. Locally owned in
               Alabama — serving households, landlords, and resellers across the
               Southeast.
             </p>
-            <div className="flex gap-3">
-              <a
-                href="#"
-                aria-label="Follow us on Facebook"
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
-              >
-                <FacebookIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
-                aria-label="Follow us on Instagram"
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
-              >
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
-                aria-label="Follow us on TikTok"
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
-              >
-                <TikTokIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
-                aria-label="Subscribe on YouTube"
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
-              >
-                <YoutubeIcon className="w-4 h-4" />
-              </a>
+            <div className="flex gap-2.5">
+              {[
+                { label: "Follow us on Facebook", Icon: FacebookIcon },
+                { label: "Follow us on Instagram", Icon: InstagramIcon },
+                { label: "Follow us on TikTok", Icon: TikTokIcon },
+              ].map(({ label, Icon }) => (
+                <a
+                  key={label}
+                  href="#"
+                  aria-label={label}
+                  className="p-2 rounded bg-white/10 hover:bg-brand-orange transition-colors"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Col 2: Shop */}
           <div>
-            <h3 className="font-heading font-semibold text-sm uppercase tracking-widest mb-4 text-white/50">
+            <h3 className="font-heading font-bold text-xs uppercase tracking-widest mb-5 text-white/40 border-l-2 border-brand-orange pl-3">
               Shop
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -106,7 +108,7 @@ export default function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-white/70 hover:text-white transition-colors"
+                    className="text-white/60 hover:text-brand-orange transition-colors"
                   >
                     {label}
                   </Link>
@@ -117,20 +119,23 @@ export default function Footer() {
 
           {/* Col 3: Company */}
           <div>
-            <h3 className="font-heading font-semibold text-sm uppercase tracking-widest mb-4 text-white/50">
+            <h3 className="font-heading font-bold text-xs uppercase tracking-widest mb-5 text-white/40 border-l-2 border-brand-orange pl-3">
               Company
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2.5 text-sm mb-6">
               {[
                 ["About Us", "/about"],
                 ["Bulk / Pallet Deals", "#bulk-buyers"],
                 ["Contact", "/contact"],
                 ["FAQ", "#faq"],
+                ["Return Policy", "/return-policy"],
+                ["Privacy Policy", "/privacy"],
+                ["Terms of Service", "/terms"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-white/70 hover:text-white transition-colors"
+                    className="text-white/60 hover:text-brand-orange transition-colors"
                   >
                     {label}
                   </Link>
@@ -139,47 +144,34 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 4: Support & Contact */}
+          {/* Col 4: Contact */}
           <div>
-            <h3 className="font-heading font-semibold text-sm uppercase tracking-widest mb-4 text-white/50">
-              Support
+            <h3 className="font-heading font-bold text-xs uppercase tracking-widest mb-5 text-white/40 border-l-2 border-brand-orange pl-3">
+              Contact
             </h3>
-            <ul className="space-y-2.5 text-sm mb-6">
-              {[
-                ["Return Policy", "/return-policy"],
-                ["Shipping & Delivery", "/shipping"],
-                ["Warranty Info", "/warranty"],
-                ["Privacy Policy", "/privacy"],
-                ["Terms of Service", "/terms"],
-              ].map(([label, href]) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="text-white/70 hover:text-white transition-colors"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="space-y-2 text-sm">
+            <div className="space-y-3 text-sm">
               <a
                 href="tel:+13343549888"
-                className="flex items-center gap-2 text-white/70 hover:text-white transition-colors"
+                className="flex items-center gap-3 text-white/60 hover:text-brand-orange transition-colors"
               >
-                <Phone className="w-4 h-4 shrink-0 text-brand-orange" aria-hidden="true" />
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-brand-orange/20 shrink-0">
+                  <Phone className="w-3.5 h-3.5 text-brand-orange" aria-hidden="true" />
+                </span>
                 +1 (334) 354-9888
               </a>
               <a
                 href="mailto:a1liquidationbargain@gmail.com"
-                className="flex items-center gap-2 text-white/70 hover:text-white transition-colors"
+                className="flex items-center gap-3 text-white/60 hover:text-brand-orange transition-colors"
               >
-                <Mail className="w-4 h-4 shrink-0 text-brand-orange" aria-hidden="true" />
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-brand-orange/20 shrink-0">
+                  <Mail className="w-3.5 h-3.5 text-brand-orange" aria-hidden="true" />
+                </span>
                 a1liquidationbargain@gmail.com
               </a>
-              <div className="flex items-start gap-2 text-white/70">
-                <MapPin className="w-4 h-4 shrink-0 text-brand-orange mt-0.5" aria-hidden="true" />
-                {/* TODO: confirm store address with client */}
+              <div className="flex items-start gap-3 text-white/60">
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-brand-orange/20 shrink-0 mt-0.5">
+                  <MapPin className="w-3.5 h-3.5 text-brand-orange" aria-hidden="true" />
+                </span>
                 Alabama, USA
               </div>
             </div>
@@ -189,7 +181,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
           <p>© 2026 Ascent Groups LLC. All rights reserved. | Alabama, USA</p>
           <p className="text-center sm:text-right max-w-lg">
             All brand names and trademarks belong to their respective owners.

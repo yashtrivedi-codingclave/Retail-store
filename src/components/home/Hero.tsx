@@ -33,7 +33,7 @@ export default function Hero() {
 
   return (
     <section
-      className="bg-brand-bg overflow-hidden"
+      className="bg-white overflow-hidden"
       aria-label="Hero — Brand-Name Appliances at Liquidation Prices"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
@@ -48,14 +48,14 @@ export default function Hero() {
 
             <motion.h1
               {...mk(0.07)}
-              className="font-heading font-extrabold text-brand-navy text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] tracking-tight mb-5"
+              className="font-heading font-black text-brand-dark text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] tracking-tight mb-5"
             >
               Brand-Name Home{" "}
               <span className="text-brand-orange relative">
                 Appliances.
                 <motion.span
                   aria-hidden="true"
-                  className="absolute -bottom-1 left-0 h-0.5 bg-brand-orange/40 rounded-full"
+                  className="absolute -bottom-1 left-0 h-0.5 bg-brand-orange/50 rounded-full"
                   initial={shouldReduceMotion ? undefined : { width: 0 }}
                   animate={{ width: "100%" }}
                   transition={{ duration: 0.7, delay: 0.5, ease }}
@@ -84,7 +84,7 @@ export default function Hero() {
             >
               <Button
                 render={<Link href="/shop" />}
-                className="bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold h-12 px-6 text-base gap-2 shadow-lg shadow-brand-orange/25 hover:shadow-brand-orange/40 transition-all duration-200"
+                className="bg-brand-orange hover:bg-brand-orange-dark text-white font-bold h-12 px-6 text-base gap-2 rounded shadow-none transition-all duration-200"
               >
                 Shop Today&apos;s Deals
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -92,7 +92,7 @@ export default function Hero() {
               <Button
                 render={<a href="tel:+13343549888" />}
                 variant="outline"
-                className="border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white h-12 px-6 text-base gap-2 font-semibold transition-all duration-200"
+                className="border-2 border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white h-12 px-6 text-base gap-2 font-bold rounded transition-all duration-200"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
                 Call Us Now

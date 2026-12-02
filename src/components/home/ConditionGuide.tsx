@@ -63,11 +63,11 @@ export default function ConditionGuide() {
         >
           <h2
             id="condition-guide-heading"
-            className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-3"
+            className="font-heading font-black text-brand-dark text-3xl sm:text-4xl mb-3"
           >
             Understanding Appliance Conditions
           </h2>
-          <p className="text-brand-muted text-lg max-w-xl mx-auto">
+          <p className="text-brand-muted text-base max-w-xl mx-auto">
             Every item is clearly labeled so you always know exactly what
             you&apos;re buying — no surprises.
           </p>
@@ -84,7 +84,7 @@ export default function ConditionGuide() {
             <motion.div
               key={label}
               variants={shouldReduceMotion ? undefined : cardItem}
-              className={`bg-brand-bg rounded-2xl p-5 border border-slate-100 ${accent} flex flex-col gap-3 hover:shadow-lg transition-all duration-300 hover:-translate-y-1`}
+              className={`bg-brand-surface rounded p-5 border border-brand-border ${accent} flex flex-col gap-3 hover:shadow-md transition-all duration-300 hover:-translate-y-1`}
             >
               <span
                 className={`self-start text-xs font-semibold px-3 py-1 rounded-full ${badge.className}`}

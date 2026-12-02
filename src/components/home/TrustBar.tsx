@@ -17,7 +17,7 @@ export default function TrustBar() {
 
   return (
     <section
-      className="bg-white border-y border-slate-100"
+      className="bg-brand-dark border-y border-white/5"
       aria-label="Why trust A1 Liquidation Bargain"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
@@ -32,11 +32,11 @@ export default function TrustBar() {
             <motion.li
               key={label}
               variants={shouldReduceMotion ? undefined : listItem}
-              className="flex items-center gap-2 text-sm font-medium text-brand-text group"
+              className="flex items-center gap-2.5 text-sm font-semibold text-white/80 group"
             >
-              <div className="w-7 h-7 rounded-lg bg-brand-green/10 flex items-center justify-center shrink-0 group-hover:bg-brand-green/20 transition-colors duration-200">
-                <Icon className="w-4 h-4 text-brand-green" aria-hidden="true" />
-              </div>
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-brand-orange shrink-0">
+                <Icon className="w-3.5 h-3.5 text-white" aria-hidden="true" />
+              </span>
               {label}
             </motion.li>
           ))}

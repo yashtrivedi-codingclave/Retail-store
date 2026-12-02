@@ -36,10 +36,10 @@ const contacts = [
     description: "Come see any item in person before you buy.",
     href: "#", // TODO: replace with Google Maps link
     cta: "Get Directions",
-    bg: "bg-brand-navy/5 hover:bg-brand-navy/10",
-    iconBg: "bg-brand-navy/10",
-    iconColor: "text-brand-navy",
-    ring: "hover:ring-brand-navy/20",
+    bg: "bg-brand-dark/5 hover:bg-brand-dark/10",
+    iconBg: "bg-brand-dark/10",
+    iconColor: "text-brand-dark",
+    ring: "hover:ring-brand-dark/20",
   },
 ];
 
@@ -48,7 +48,7 @@ export default function ContactCTA() {
 
   return (
     <section
-      className="bg-brand-bg py-16 sm:py-20"
+      className="bg-white py-16 sm:py-20"
       aria-labelledby="contact-cta-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -61,11 +61,11 @@ export default function ContactCTA() {
         >
           <h2
             id="contact-cta-heading"
-            className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-3"
+            className="font-heading font-black text-brand-dark text-3xl sm:text-4xl mb-3"
           >
             Ready to Save? Get in Touch.
           </h2>
-          <p className="text-brand-muted text-lg">
+          <p className="text-brand-muted text-base">
             Our team is ready to help you find the right appliance at the right
             price.
           </p>
@@ -84,14 +84,14 @@ export default function ContactCTA() {
                 key={title}
                 href={href}
                 variants={shouldReduceMotion ? undefined : cardItem}
-                className={`group flex flex-col gap-4 p-6 rounded-2xl border border-slate-100 ring-1 ring-transparent ${ring} transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${bg} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange`}
+                className={`group flex flex-col gap-4 p-6 rounded border border-brand-border ring-1 ring-transparent ${ring} transition-all duration-300 hover:shadow-md hover:-translate-y-1 ${bg} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange`}
                 aria-label={`${title}: ${value}`}
               >
-                <div className={`w-12 h-12 rounded-xl ${iconBg} flex items-center justify-center group-hover:scale-110 transition-transform duration-200`}>
+                <div className={`w-12 h-12 rounded ${iconBg} flex items-center justify-center group-hover:scale-110 transition-transform duration-200`}>
                   <Icon className={`w-6 h-6 ${iconColor}`} aria-hidden="true" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-heading font-semibold text-brand-navy text-lg mb-1">
+                  <h3 className="font-heading font-bold text-brand-dark text-lg mb-1">
                     {title}
                   </h3>
                   <p className="text-sm font-medium text-brand-text break-all mb-1">
@@ -99,7 +99,7 @@ export default function ContactCTA() {
                   </p>
                   <p className="text-xs text-brand-muted">{description}</p>
                 </div>
-                <span className="text-sm font-semibold text-brand-navy group-hover:underline underline-offset-4">
+                <span className="text-sm font-bold text-brand-orange group-hover:underline underline-offset-4">
                   {cta} →
                 </span>
               </motion.a>

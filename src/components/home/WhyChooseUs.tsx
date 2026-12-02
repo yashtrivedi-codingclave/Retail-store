@@ -66,7 +66,7 @@ export default function WhyChooseUs() {
 
   return (
     <section
-      className="bg-brand-bg py-16 sm:py-20"
+      className="bg-brand-surface py-16 sm:py-20"
       aria-labelledby="why-choose-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -79,7 +79,7 @@ export default function WhyChooseUs() {
             whileInView="visible"
             viewport={viewport}
           >
-            <div className="rounded-2xl overflow-hidden shadow-xl aspect-[4/3] ring-1 ring-brand-navy/8">
+            <div className="rounded overflow-hidden shadow-xl aspect-[4/3] border border-brand-border">
               <Image
                 src="https://picsum.photos/seed/appliance-store/700/525"
                 alt="A1 Liquidation Bargain showroom with brand-name appliances at discount prices"
@@ -91,7 +91,7 @@ export default function WhyChooseUs() {
             </div>
             {/* Stat card overlay */}
             <motion.div
-              className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-xl p-5 w-44 border border-slate-100"
+              className="absolute -bottom-5 -right-5 bg-white rounded shadow-xl p-5 w-44 border border-brand-border"
               initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.9, y: 12 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={viewport}
@@ -118,12 +118,15 @@ export default function WhyChooseUs() {
             whileInView="visible"
             viewport={viewport}
           >
-            <h2
-              id="why-choose-heading"
-              className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-4"
-            >
-              Why Shop at A1 Liquidation Bargain?
-            </h2>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-1 h-7 bg-brand-orange rounded-full shrink-0" aria-hidden="true" />
+              <h2
+                id="why-choose-heading"
+                className="font-heading font-black text-brand-dark text-3xl sm:text-4xl"
+              >
+                Why Shop at A1 Liquidation Bargain?
+              </h2>
+            </div>
             <p className="text-brand-muted text-base leading-relaxed mb-8">
               We built this business on a simple promise: bring name-brand
               appliances to Alabama families at prices they can actually afford.
@@ -143,11 +146,11 @@ export default function WhyChooseUs() {
                   variants={shouldReduceMotion ? undefined : listItem}
                   className="flex gap-3 group"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-brand-orange/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-brand-orange/20 transition-colors duration-200">
-                    <Icon className="w-4 h-4 text-brand-orange" aria-hidden="true" />
+                  <div className="w-9 h-9 rounded bg-brand-orange/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-brand-orange group-hover:[&>svg]:text-white transition-all duration-200">
+                    <Icon className="w-4 h-4 text-brand-orange transition-colors" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="font-heading font-semibold text-brand-text text-sm mb-0.5">
+                    <h3 className="font-heading font-bold text-brand-dark text-sm mb-0.5">
                       {title}
                     </h3>
                     <p className="text-xs text-brand-muted leading-relaxed">
@@ -171,7 +174,7 @@ export default function WhyChooseUs() {
                 {brands.map((brand) => (
                   <span
                     key={brand}
-                    className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-brand-text hover:border-brand-orange/40 hover:text-brand-orange transition-colors duration-200 cursor-default"
+                    className="px-3 py-1.5 rounded bg-white border border-brand-border text-xs font-semibold text-brand-text hover:border-brand-orange hover:text-brand-orange transition-colors duration-200 cursor-default"
                   >
                     {brand}
                   </span>

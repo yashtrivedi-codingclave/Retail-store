@@ -31,7 +31,7 @@ export default function Newsletter() {
 
   return (
     <section
-      className="bg-brand-navy py-14 sm:py-16 relative overflow-hidden"
+      className="bg-brand-dark py-14 sm:py-16 relative overflow-hidden"
       aria-labelledby="newsletter-heading"
     >
       {/* Background glow */}
@@ -113,7 +113,7 @@ export default function Newsletter() {
                   />
                   <Button
                     type="submit"
-                    className="bg-brand-orange hover:bg-brand-orange-dark text-white h-12 px-7 font-semibold text-base shrink-0 shadow-lg shadow-brand-orange/25 hover:shadow-brand-orange/40 transition-all duration-200"
+                    className="bg-brand-orange hover:bg-brand-orange-dark text-white h-12 px-7 font-bold text-base shrink-0 rounded transition-all duration-200"
                     disabled={status === "loading"}
                   >
                     {status === "loading" ? (

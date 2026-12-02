@@ -1,13 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Phone, Mail, ChevronRight } from "lucide-react";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { Phone, Mail, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -30,34 +24,66 @@ interface MobileNavProps {
 }
 
 export default function MobileNav({ open, onClose }: MobileNavProps) {
+  if (!open) return null;
+
   return (
-    <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="left" className="w-80 p-0 flex flex-col">
-        <SheetHeader className="border-b p-4">
-          <SheetTitle className="text-brand-navy font-heading text-xl font-bold">
-            A1 Liquidation Bargain
-          </SheetTitle>
-        </SheetHeader>
-        <nav className="flex-1 overflow-y-auto py-2">
+    <>
+      {/* Backdrop */}
+      <div
+        className="fixed inset-0 z-50 bg-black/60"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      {/* Drawer */}
+      <div
+        className="fixed inset-y-0 left-0 z-50 w-80 bg-brand-dark flex flex-col"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+          <div>
+            <p className="font-heading font-black text-white text-base tracking-tight">
+              A1 Liquidation Bargain
+            </p>
+            <p className="text-xs text-brand-orange font-semibold uppercase tracking-widest mt-0.5">
+              by Ascent Groups LLC
+            </p>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 rounded hover:bg-white/10 transition-colors text-white/60 hover:text-white"
+            aria-label="Close navigation menu"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Nav links */}
+        <nav className="flex-1 overflow-y-auto py-2" aria-label="Mobile navigation">
           <ul>
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex items-center justify-between px-4 py-3 text-sm font-medium text-brand-text hover:bg-brand-bg hover:text-brand-navy transition-colors"
+                  className="flex items-center justify-between px-5 py-3.5 text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition-colors border-b border-white/5 last:border-b-0"
                   onClick={onClose}
                 >
                   {link.label}
-                  <ChevronRight className="w-4 h-4 text-brand-muted" aria-hidden="true" />
+                  <ChevronRight className="w-4 h-4 text-white/30" aria-hidden="true" />
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="border-t p-4 flex flex-col gap-3">
+
+        {/* Footer CTAs */}
+        <div className="border-t border-white/10 p-4 flex flex-col gap-3">
           <Button
             render={<a href="tel:+13343549888" />}
-            className="bg-brand-orange hover:bg-brand-orange-dark text-white w-full h-11"
+            className="bg-brand-orange hover:bg-brand-orange-dark text-white w-full h-11 font-bold rounded"
           >
             <Phone className="w-4 h-4 mr-2" aria-hidden="true" />
             Call +1 (334) 354-9888
@@ -65,13 +91,13 @@ export default function MobileNav({ open, onClose }: MobileNavProps) {
           <Button
             render={<a href="mailto:a1liquidationbargain@gmail.com" />}
             variant="outline"
-            className="w-full h-11"
+            className="border-white/20 text-white hover:bg-white/10 hover:text-white w-full h-11 rounded"
           >
             <Mail className="w-4 h-4 mr-2" aria-hidden="true" />
             Email Us
           </Button>
         </div>
-      </SheetContent>
-    </Sheet>
+      </div>
+    </>
   );
 }
