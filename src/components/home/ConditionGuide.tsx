@@ -48,12 +48,12 @@ const grades = [
 export default function ConditionGuide() {
   return (
     <section
-      className="bg-white py-16 sm:py-20"
+      className="bg-white py-9 sm:py-12"
       aria-labelledby="condition-guide-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
-          className="text-center mb-10"
+          className="text-center mb-6"
           variants={fadeUp}
           initial="hidden"
           data-scroll-reveal

@@ -1,35 +1,16 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, Eye, AlertCircle } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { ArrowUpRight, AlertCircle, SlidersHorizontal } from "lucide-react";
 import { cn } from "cn";
-import { featuredProducts } from "@/data/homepage";
+import { categories, featuredProducts } from "@/data/homepage";
 import { formatPrice, savingsPercent } from "@/lib/utils";
 import { fadeUp, viewport, ease } from "@/lib/motion";
-import type { Condition, Product } from "@/types";
-
-const conditionConfig: Record<Condition, { label: string; className: string }> = {
-  "open-box": {
-    label: "New – Open Box",
-    className: "bg-blue-100 text-blue-800 border-blue-200",
-  },
-  "like-new": {
-    label: "Like New",
-    className: "bg-brand-green/10 text-brand-green border-brand-green/20",
-  },
-  "tested-return": {
-    label: "Customer Return – Tested",
-    className: "bg-amber-100 text-amber-800 border-amber-200",
-  },
-  "scratch-dent": {
-    label: "Scratch & Dent",
-    className: "bg-purple-100 text-purple-800 border-purple-200",
-  },
-};
+import { conditions } from "@/data/conditions";
+import type { Product } from "@/types";
 
 const categoryFilters = ["All", "Kitchen", "Laundry", "Cooling", "Cleaning"] as const;
 type Filter = (typeof categoryFilters)[number];
@@ -56,12 +37,29 @@ const cardVariant = {
 export default function FeaturedDeals({ products = featuredProducts, title = "Hot deals this week", isCatalog = false }: { products?: Product[]; title?: string; isCatalog?: boolean }) {
   const Heading = isCatalog ? "h1" : "h2";
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
-  const filtered =
-    activeFilter === "All"
-      ? products
-      : products.filter((p) =>
-          categoryMap[activeFilter].includes(p.category)
-        );
+  const [category, setCategory] = useState("");
+  const [condition, setCondition] = useState("");
+  const [price, setPrice] = useState("");
+  const [sort, setSort] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filtered = products.filter((product) => (
+    (isCatalog ? !category || product.category === category : activeFilter === "All" || categoryMap[activeFilter].includes(product.category)) &&
+    (!condition || product.condition === condition) &&
+    (!price || product.salePrice <= Number(price))
+  ));
+
+  if (sort === "savings") {
+    filtered.sort((a, b) => savingsPercent(b.retailPrice, b.salePrice) - savingsPercent(a.retailPrice, a.salePrice));
+  } else if (sort === "price") {
+    filtered.sort((a, b) => a.salePrice - b.salePrice);
+  }
+
+  function clearFilters() {
+    setCategory("");
+    setCondition("");
+    setPrice("");
+    setSort("");
+  }
 
   return (
     <section
@@ -98,33 +96,80 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
           )}
         </motion.div>
 
-        {/* Filter chips */}
-        <motion.div
-          className="flex gap-2 flex-wrap mb-8"
-          role="group"
-          aria-label="Filter deals by category"
-          variants={fadeUp}
-          initial="hidden"
-          data-scroll-reveal
-          whileInView="visible"
-          viewport={viewport}
-        >
-          {categoryFilters.map((f) => (
-            <button
-              key={f}
-              onClick={() => setActiveFilter(f)}
-              className={cn(
-                "min-h-10 px-4 text-sm font-bold border transition-colors duration-200",
-                activeFilter === f
-                  ? "bg-brand-dark text-white border-brand-dark shadow-sm"
-                  : "border-brand-border text-brand-text hover:border-brand-dark hover:text-brand-dark"
+        {isCatalog ? (
+          <div className="mb-6">
+            <div className="flex items-center justify-between gap-3">
+              <p role="status" className="text-sm font-semibold text-brand-muted">
+                {filtered.length} {filtered.length === 1 ? "result" : "results"}
+              </p>
+              <button type="button" aria-expanded={filtersOpen} aria-controls="catalog-filters" onClick={() => setFiltersOpen(!filtersOpen)} className="inline-flex min-h-11 items-center gap-2 border border-brand-border px-4 text-sm font-bold md:hidden">
+                <SlidersHorizontal size={16} aria-hidden="true" /> Filters
+              </button>
+            </div>
+            <div id="catalog-filters" className={cn("mt-3 grid gap-3 border border-brand-border bg-brand-surface p-4 sm:grid-cols-2 md:grid md:grid-cols-4", !filtersOpen && "hidden")}>
+              <label className="grid min-w-0 gap-1 text-sm font-bold">
+                Category
+                <select value={category} onChange={(event) => setCategory(event.target.value)} className="min-h-11 min-w-0 border bg-white px-2 font-normal">
+                  <option value="">All categories</option>
+                  {categories.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
+                </select>
+              </label>
+              <label className="grid min-w-0 gap-1 text-sm font-bold">
+                Condition
+                <select value={condition} onChange={(event) => setCondition(event.target.value)} className="min-h-11 min-w-0 border bg-white px-2 font-normal">
+                  <option value="">Any condition</option>
+                  {Object.entries(conditions).map(([key, { label }]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+              </label>
+              <label className="grid min-w-0 gap-1 text-sm font-bold">
+                Price
+                <select value={price} onChange={(event) => setPrice(event.target.value)} className="min-h-11 min-w-0 border bg-white px-2 font-normal">
+                  <option value="">Any price</option>
+                  {[100, 250, 500, 1000].map((limit) => <option key={limit} value={limit}>{formatPrice(limit)} or less</option>)}
+                </select>
+              </label>
+              <label className="grid min-w-0 gap-1 text-sm font-bold">
+                Sort by
+                <select value={sort} onChange={(event) => setSort(event.target.value)} className="min-h-11 min-w-0 border bg-white px-2 font-normal">
+                  <option value="">Featured</option>
+                  <option value="savings">Biggest savings</option>
+                  <option value="price">Lowest price</option>
+                </select>
+              </label>
+              {(category || condition || price || sort) && (
+                <button type="button" onClick={clearFilters} className="min-h-11 justify-self-start text-sm font-bold underline underline-offset-4">Clear filters</button>
               )}
-              aria-pressed={activeFilter === f}
-            >
-              {f}
-            </button>
-          ))}
-        </motion.div>
+            </div>
+          </div>
+        ) : (
+
+          <motion.div
+            className="flex gap-2 flex-wrap mb-8"
+            role="group"
+            aria-label="Filter deals by category"
+            variants={fadeUp}
+            initial="hidden"
+            data-scroll-reveal
+            whileInView="visible"
+            viewport={viewport}
+          >
+            {categoryFilters.map((f) => (
+              <button
+                key={f}
+                onClick={() => setActiveFilter(f)}
+                className={cn(
+                  "min-h-10 px-4 text-sm font-bold border transition-colors duration-200",
+                  activeFilter === f
+                    ? "bg-brand-dark text-white border-brand-dark shadow-sm"
+                    : "border-brand-border text-brand-text hover:border-brand-dark hover:text-brand-dark"
+                )}
+                aria-pressed={activeFilter === f}
+              >
+                {f}
+              </button>
+            ))}
+          </motion.div>
+        )}
 
         {/* Product grid */}
         <ul
@@ -134,7 +179,7 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
           <AnimatePresence mode="popLayout">
             {filtered.map((product, i) => {
               const saving = savingsPercent(product.retailPrice, product.salePrice);
-              const cond = conditionConfig[product.condition];
+              const cond = conditions[product.condition];
               const lowStock = product.stock <= 3;
 
               return (
@@ -157,46 +202,23 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
                         alt=""
                         fill
                         className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
-                        sizes="(max-width: 640px) 256px, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                         loading="lazy"
                       />
-                      {/* Save badge */}
-                      <span className="absolute top-3 left-3 bg-brand-orange px-2.5 py-1 text-xs font-black uppercase tracking-wider text-brand-dark">
-                        Save {saving}%
-                      </span>
                     </div>
 
-                    <div className="flex flex-col flex-1 p-4 gap-3">
-                      {/* Brand + Condition */}
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-brand-muted uppercase tracking-wider">
-                          {product.brand}
-                        </span>
-                        <span
-                          className={cn(
-                            "text-xs font-medium border rounded-full px-2 py-0.5",
-                            cond.className
-                          )}
-                        >
-                          {cond.label}
-                        </span>
-                      </div>
-
-                      {/* Title */}
-                      <p className="flex-1 font-heading text-lg leading-tight font-bold text-brand-text">
-                        {product.title}
-                      </p>
-
-                      {/* Pricing */}
+                    <div className="flex flex-1 flex-col gap-3 p-4">
                       <div>
-                        <div className="flex items-baseline gap-2">
-                          <span className="font-heading text-2xl font-black text-brand-dark">
-                            {formatPrice(product.salePrice)}
-                          </span>
-                          <span className="text-sm text-brand-muted line-through">
-                            {formatPrice(product.retailPrice)}
-                          </span>
+                        <p className="mb-1 text-xs font-bold tracking-wider text-brand-muted uppercase">{product.brand}</p>
+                        <h3 className="font-heading text-lg leading-tight font-bold">{product.title}</h3>
+                      </div>
+                      <div className="mt-auto">
+                        <p className="font-heading text-3xl leading-none font-black">{formatPrice(product.salePrice)}</p>
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                          <del className="text-brand-muted">{formatPrice(product.retailPrice)} retail</del>
+                          <span className="bg-brand-orange px-2 py-1 font-bold">Save {saving}%</span>
                         </div>
+                        <p className="mt-2 text-sm font-semibold">{cond.label}</p>
                         {lowStock && (
                           <p className="text-xs text-red-600 font-medium flex items-center gap-1 mt-1">
                             <AlertCircle className="w-3 h-3" aria-hidden="true" />
@@ -205,23 +227,9 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
                         )}
                       </div>
 
-                      {/* Buttons */}
-                      <div className="mt-auto grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
-                        <Link
-                          href={`/shop/${product.slug}`}
-                          className={cn(buttonVariants({ variant: "outline", className: "min-h-11 px-2 text-xs font-bold border-2 border-brand-dark/20 text-brand-dark hover:bg-brand-dark hover:text-white rounded transition-all duration-200" }))}
-                        >
-                          <Eye className="size-3.5" aria-hidden="true" />
-                          View Details
-                        </Link>
-                        <a
-                          href="tel:+13343549888"
-                          className={cn(buttonVariants({ className: "min-h-11 px-2 text-xs font-bold bg-brand-orange hover:bg-brand-orange-dark text-brand-dark rounded transition-all duration-200" }))}
-                        >
-                          <Phone className="size-3.5" aria-hidden="true" />
-                          Call to Order
-                        </a>
-                      </div>
+                      <Link href={`/shop/${product.slug}`} className="inline-flex min-h-11 items-center justify-center gap-2 bg-brand-dark px-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark-light">
+                        View Details <ArrowUpRight size={15} aria-hidden="true" />
+                      </Link>
                     </div>
                   </article>
                 </motion.li>
@@ -236,7 +244,7 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
             animate={{ opacity: 1 }}
             className="text-center text-brand-muted py-12"
           >
-            No deals in this category right now — check back soon!
+            No deals match your selection.
           </motion.p>
         )}
       </div>

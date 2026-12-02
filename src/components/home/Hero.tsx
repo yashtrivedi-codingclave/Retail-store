@@ -20,7 +20,7 @@ export default function Hero() {
             Open-box, overstock, and tested appliances. Find your next upgrade and save up to 70% off retail.
           </p>
           <div data-hero-enter="actions" className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a href="#deals-heading" className="group inline-flex min-h-12 items-center gap-3 bg-brand-orange px-5 font-extrabold text-brand-dark transition-colors hover:bg-brand-orange-light focus-visible:outline-2 focus-visible:outline-offset-4">
+            <a href="#featured-deal" className="group inline-flex min-h-12 items-center gap-3 bg-brand-orange px-5 font-extrabold text-brand-dark transition-colors hover:bg-brand-orange-light focus-visible:outline-2 focus-visible:outline-offset-4">
               Explore deals <ArrowDown className="motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" size={17} aria-hidden="true" />
             </a>
             <a href="tel:+13343549888" className="inline-flex min-h-12 items-center gap-2 text-sm font-bold underline-offset-4 hover:underline">

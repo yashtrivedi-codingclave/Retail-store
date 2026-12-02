@@ -1,3 +1,4 @@
+import FeaturedSpotlight from "@/components/home/FeaturedSpotlight";
 import Hero from "@/components/home/Hero";
 import TrustBar from "@/components/home/TrustBar";
 import Categories from "@/components/home/Categories";
@@ -16,9 +17,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrustBar />
-      <Categories />
+      <FeaturedSpotlight />
       <FeaturedDeals />
+      <Categories />
+      <TrustBar />
       <HowItWorks />
       <ConditionGuide />
       <WhyChooseUs />

@@ -40,12 +40,12 @@ const stepVariant = {
 export default function HowItWorks() {
   return (
     <section
-      className="bg-brand-surface py-16 sm:py-20"
+      className="bg-brand-surface py-9 sm:py-12"
       aria-labelledby="how-it-works-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-6"
           variants={fadeUp}
           initial="hidden"
           data-scroll-reveal
@@ -65,7 +65,7 @@ export default function HowItWorks() {
         </motion.div>
 
         <motion.ol
-          className="grid md:grid-cols-3 gap-8 relative"
+          className="grid md:grid-cols-3 gap-5 relative"
           variants={staggerContainer}
           initial="hidden"
           data-scroll-reveal
@@ -74,7 +74,7 @@ export default function HowItWorks() {
         >
           {/* Connecting line (desktop only) */}
           <div
-            className="hidden md:block absolute top-10 left-[calc(16.67%+2rem)] right-[calc(16.67%+2rem)] h-0.5 bg-gradient-to-r from-brand-orange via-brand-orange/50 to-brand-orange"
+            className="hidden md:block absolute top-7 left-[calc(16.67%+2rem)] right-[calc(16.67%+2rem)] h-0.5 bg-gradient-to-r from-brand-orange via-brand-orange/50 to-brand-orange"
             aria-hidden="true"
           />
 
@@ -86,13 +86,13 @@ export default function HowItWorks() {
               className="flex flex-col items-center text-center relative z-10"
             >
               <motion.div
-                className="relative mb-6"
+                className="relative mb-3"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
-                <div className="w-20 h-20 rounded bg-white border border-brand-border shadow-sm hover:shadow-md hover:border-brand-orange/40 transition-all duration-300 flex items-center justify-center group cursor-default">
+                <div className="size-14 rounded bg-white border border-brand-border shadow-sm hover:shadow-md hover:border-brand-orange/40 transition-all duration-300 flex items-center justify-center group cursor-default">
                   <Icon
-                    className="w-9 h-9 text-brand-orange group-hover:scale-110 transition-transform duration-200"
+                    className="size-6 text-brand-orange group-hover:scale-110 transition-transform duration-200"
                     aria-hidden="true"
                   />
                 </div>
