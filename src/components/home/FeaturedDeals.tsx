@@ -74,6 +74,7 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
           className="flex items-end justify-between mb-8 flex-wrap gap-4"
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
@@ -81,7 +82,7 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
             <div className="flex items-center gap-3 mb-1">
               <Heading
                 id="deals-heading"
-                className="scroll-mt-36 font-heading text-4xl font-black tracking-tight text-brand-dark sm:text-5xl"
+                className="font-heading text-4xl font-black tracking-tight text-brand-dark sm:text-5xl"
               >
                 {title}
               </Heading>
@@ -104,6 +105,7 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
           aria-label="Filter deals by category"
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
@@ -138,6 +140,7 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
               return (
                 <motion.li
                   key={product.id}
+                  data-scroll-reveal
                   custom={i}
                   variants={cardVariant}
                   initial="hidden"

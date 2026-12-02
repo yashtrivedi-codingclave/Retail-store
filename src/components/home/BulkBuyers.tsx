@@ -40,6 +40,7 @@ export default function BulkBuyers() {
           className="max-w-2xl mx-auto text-center mb-10"
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
@@ -67,6 +68,7 @@ export default function BulkBuyers() {
           className="mx-auto mb-8 grid max-w-5xl gap-3 md:grid-cols-3 md:gap-4"
           variants={staggerContainer}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
@@ -86,6 +88,7 @@ export default function BulkBuyers() {
           className="mx-auto grid max-w-sm gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center"
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >

@@ -74,6 +74,7 @@ export default function WhyChooseUs() {
             className="relative order-2 lg:order-1"
             variants={fadeUp}
             initial="hidden"
+            data-scroll-reveal
             whileInView="visible"
             viewport={viewport}
           >
@@ -91,6 +92,7 @@ export default function WhyChooseUs() {
             <motion.div
               className="absolute bottom-4 right-4 bg-white rounded shadow-xl p-5 w-44 border border-brand-border"
               initial={{ opacity: 0, scale: 0.9, y: 12 }}
+              data-scroll-reveal
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={viewport}
               transition={{ duration: 0.5, delay: 0.3 }}
@@ -113,6 +115,7 @@ export default function WhyChooseUs() {
             className="order-1 lg:order-2"
             variants={fadeUp}
             initial="hidden"
+            data-scroll-reveal
             whileInView="visible"
             viewport={viewport}
           >
@@ -135,6 +138,7 @@ export default function WhyChooseUs() {
               className="grid sm:grid-cols-2 gap-5 mb-8"
               variants={staggerContainer}
               initial="hidden"
+              data-scroll-reveal
               whileInView="visible"
               viewport={viewport}
             >
@@ -162,6 +166,7 @@ export default function WhyChooseUs() {
             <motion.div
               variants={fadeUp}
               initial="hidden"
+              data-scroll-reveal
               whileInView="visible"
               viewport={viewport}
             >

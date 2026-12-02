@@ -42,6 +42,7 @@ export default function Newsletter() {
         <motion.div
           variants={scaleIn}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
           className="w-12 h-12 rounded-xl bg-brand-orange/20 flex items-center justify-center mx-auto mb-5 border border-brand-orange/30"
@@ -52,6 +53,7 @@ export default function Newsletter() {
         <motion.div
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
@@ -70,6 +72,7 @@ export default function Newsletter() {
         <motion.div
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >

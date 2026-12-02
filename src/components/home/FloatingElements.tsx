@@ -27,7 +27,7 @@ export default function FloatingElements() {
 
       {/* Back to top button */}
       <button
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() => window.scrollTo({ top: 0 })}
         className={cn(
           "fixed bottom-6 right-5 z-50 hidden sm:flex",
           "w-11 h-11 rounded-full bg-brand-navy text-white shadow-lg",
@@ -37,6 +37,7 @@ export default function FloatingElements() {
             ? "opacity-100 translate-y-0"
             : "opacity-0 translate-y-4 pointer-events-none"
         )}
+        tabIndex={showTop ? 0 : -1}
         aria-label="Back to top"
       >
         <ArrowUp className="w-5 h-5" aria-hidden="true" />

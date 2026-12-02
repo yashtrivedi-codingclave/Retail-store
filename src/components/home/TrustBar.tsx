@@ -23,6 +23,7 @@ export default function TrustBar() {
           className="flex flex-wrap justify-center gap-x-8 gap-y-4"
           variants={staggerFast}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >

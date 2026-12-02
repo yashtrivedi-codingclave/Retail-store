@@ -27,6 +27,7 @@ export default function FAQ() {
           className="text-center mb-10"
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
@@ -44,6 +45,7 @@ export default function FAQ() {
         <motion.div
           variants={staggerContainer}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >

@@ -208,3 +208,31 @@
     transform-origin: bottom right;
   }
 }
+
+:is(#deals-heading, #bulk-buyers, #faq) {
+  scroll-margin-top: 7rem;
+}
+
+@media (width >= 64rem) {
+  :is(#deals-heading, #bulk-buyers, #faq) {
+    scroll-margin-top: 9rem;
+  }
+}
+
+[data-scroll-reveal]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

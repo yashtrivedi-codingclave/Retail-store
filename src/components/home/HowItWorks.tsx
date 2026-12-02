@@ -48,6 +48,7 @@ export default function HowItWorks() {
           className="text-center mb-12"
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
@@ -67,6 +68,7 @@ export default function HowItWorks() {
           className="grid md:grid-cols-3 gap-8 relative"
           variants={staggerContainer}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >

@@ -56,6 +56,7 @@ export default function ConditionGuide() {
           className="text-center mb-10"
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
@@ -75,6 +76,7 @@ export default function ConditionGuide() {
           className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
           variants={staggerContainer}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >

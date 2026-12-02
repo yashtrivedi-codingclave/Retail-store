@@ -39,6 +39,7 @@ export default function Testimonials() {
           className="text-center mb-12"
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
@@ -58,6 +59,7 @@ export default function Testimonials() {
         <motion.div
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >

@@ -54,6 +54,7 @@ export default function ContactCTA() {
           className="text-center mb-10"
           variants={fadeUp}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
@@ -73,6 +74,7 @@ export default function ContactCTA() {
           className="grid gap-5 md:grid-cols-3"
           variants={staggerContainer}
           initial="hidden"
+          data-scroll-reveal
           whileInView="visible"
           viewport={viewport}
         >
