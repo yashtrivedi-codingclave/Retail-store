@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { Phone, Mail, ChevronRight, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -81,21 +82,20 @@ export default function MobileNav({ open, onClose }: MobileNavProps) {
 
         {/* Footer CTAs */}
         <div className="border-t border-white/10 p-4 flex flex-col gap-3">
-          <Button
-            render={<a href="tel:+13343549888" />}
-            className="bg-brand-orange hover:bg-brand-orange-dark text-white w-full h-11 font-bold rounded"
+          <a
+            href="tel:+13343549888"
+            className={cn(buttonVariants({ className: "bg-brand-orange hover:bg-brand-orange-dark text-brand-dark w-full h-11 font-bold rounded" }))}
           >
             <Phone className="w-4 h-4 mr-2" aria-hidden="true" />
             Call +1 (334) 354-9888
-          </Button>
-          <Button
-            render={<a href="mailto:a1liquidationbargain@gmail.com" />}
-            variant="outline"
-            className="border-white/20 text-white hover:bg-white/10 hover:text-white w-full h-11 rounded"
+          </a>
+          <a
+            href="mailto:a1liquidationbargain@gmail.com"
+            className={cn(buttonVariants({ variant: "ghost", className: "border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white w-full h-11 rounded" }))}
           >
             <Mail className="w-4 h-4 mr-2" aria-hidden="true" />
             Email Us
-          </Button>
+          </a>
         </div>
       </div>
     </>

@@ -1,174 +1,49 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Phone, Users, Package, Truck } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { ease } from "@/lib/motion";
-
-const stats = [
-  { label: "Happy Customers", value: "5,000+", icon: Users },
-  { label: "Appliances Sold Monthly", value: "1,000+", icon: Package },
-  { label: "Same-Week Delivery", value: "Available", icon: Truck },
-];
-
-const badges = [
-  { text: "Up to 70% OFF", bg: "bg-brand-orange text-white shadow-brand-orange/40" },
-  { text: "Inspected & Tested", bg: "bg-brand-green text-white shadow-brand-green/30" },
-  { text: "Alabama Local", bg: "bg-brand-navy text-white shadow-brand-navy/30" },
-];
-
-const mk = (delay: number) => ({
-  initial: { opacity: 0, y: 28 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.55, delay, ease },
-});
+import { ArrowDown, MapPin, Phone } from "lucide-react";
+import { DotPattern } from "@/components/ui/dot-pattern";
 
 export default function Hero() {
-
   return (
-    <section
-      className="bg-white overflow-hidden"
-      aria-label="Hero — Brand-Name Appliances at Liquidation Prices"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left: Copy */}
-          <div>
-            <motion.div {...mk(0)}>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-brand-orange bg-brand-orange/10 rounded-full px-3 py-1 mb-5 border border-brand-orange/20">
-                Alabama&apos;s #1 Appliance Liquidator
-              </span>
-            </motion.div>
-
-            <motion.h1
-              {...mk(0.07)}
-              className="font-heading font-black text-brand-dark text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] tracking-tight mb-5"
-            >
-              Brand-Name Home{" "}
-              <span className="text-brand-orange relative">
-                Appliances.
-                <motion.span
-                  aria-hidden="true"
-                  className="absolute -bottom-1 left-0 h-0.5 bg-brand-orange/50 rounded-full"
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: 0.7, delay: 0.5, ease }}
-                />
-              </span>
-              <br />
-              Liquidation Prices.
-            </motion.h1>
-
-            <motion.p
-              {...mk(0.14)}
-              className="text-brand-muted text-lg leading-relaxed mb-8 max-w-lg"
-            >
-              We buy overstock, open-box &amp; customer-return appliances in bulk
-              from major US retailers — and pass the savings directly to you.{" "}
-              <strong className="text-brand-text font-semibold">
-                Save up to 70%
-              </strong>{" "}
-              on refrigerators, washers, microwaves &amp; more.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              {...mk(0.21)}
-              className="flex flex-wrap gap-3 mb-10"
-            >
-              <Button
-                render={<Link href="/shop" />}
-                className="bg-brand-orange hover:bg-brand-orange-dark text-white font-bold h-12 px-6 text-base gap-2 rounded shadow-none transition-all duration-200"
-              >
-                Shop Today&apos;s Deals
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Button>
-              <Button
-                render={<a href="tel:+13343549888" />}
-                variant="outline"
-                className="border-2 border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white h-12 px-6 text-base gap-2 font-bold rounded transition-all duration-200"
-              >
-                <Phone className="w-4 h-4" aria-hidden="true" />
-                Call Us Now
-              </Button>
-            </motion.div>
-
-            {/* Stats */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
-              className="flex flex-wrap gap-6 text-sm"
-            >
-              {stats.map(({ label, value, icon: Icon }, i) => (
-                <motion.div
-                  key={label}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: 0.38 + i * 0.08, ease }}
-                  className="flex items-center gap-2"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-brand-orange/10 flex items-center justify-center shrink-0">
-                    <Icon className="w-3.5 h-3.5 text-brand-orange" aria-hidden="true" />
-                  </div>
-                  <span>
-                    <strong className="font-semibold text-brand-text">{value}</strong>{" "}
-                    <span className="text-brand-muted">{label}</span>
-                  </span>
-                </motion.div>
-              ))}
-            </motion.div>
+    <section className="bg-brand-dark text-white" aria-labelledby="hero-heading">
+      <div className="mx-auto grid max-w-7xl lg:grid-cols-[0.94fr_1.06fr]">
+        <div className="relative isolate flex flex-col justify-center overflow-hidden px-5 py-12 sm:px-10 lg:py-20">
+          <DotPattern />
+          <div className="mb-6 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-brand-orange">
+            <MapPin size={15} aria-hidden="true" />
+            Alabama appliance outlet
           </div>
-
-          {/* Right: Image + badges */}
-          <motion.div
-            className="relative"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.1, ease }}
-          >
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] ring-1 ring-brand-navy/10">
-              <Image
-                src="https://picsum.photos/seed/appliance-hero/800/600"
-                alt="Brand-name appliances available at heavily discounted liquidation prices"
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/40 via-brand-navy/5 to-transparent" />
-            </div>
-
-            {/* Floating badges — staggered */}
-            <div className="absolute -top-4 -right-4 flex flex-col gap-2">
-              {badges.map(({ text, bg }, i) => (
-                <motion.span
-                  key={text}
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4, delay: 0.45 + i * 0.1, ease }}
-                  className={`${bg} px-3 py-1.5 rounded-full text-xs font-bold shadow-lg whitespace-nowrap`}
-                >
-                  {text}
-                </motion.span>
-              ))}
-            </div>
-
-            {/* Decorative elements */}
-            <motion.div
-              aria-hidden="true"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -bottom-6 -left-6 w-24 h-24 rounded-2xl bg-brand-orange/15 -z-10"
-            />
-            <div
-              className="absolute -top-6 -right-10 w-32 h-32 rounded-full bg-brand-navy/5 -z-10"
-              aria-hidden="true"
-            />
-          </motion.div>
+          <h1 id="hero-heading" className="font-heading text-[clamp(3.35rem,7vw,6.2rem)] font-black leading-[0.9] tracking-[-0.07em]">
+            Big brands.<br />
+            <span className="text-brand-orange">Small prices.</span>
+          </h1>
+          <p className="mt-6 max-w-sm text-base leading-7 text-stone-300">
+            Open-box, overstock, and tested appliances. Find your next upgrade and save up to 70% off retail.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="#deals-heading" className="inline-flex min-h-12 items-center gap-3 bg-brand-orange px-5 font-extrabold text-brand-dark transition-colors hover:bg-brand-orange-light focus-visible:outline-2 focus-visible:outline-offset-4">
+              Explore deals <ArrowDown size={17} aria-hidden="true" />
+            </a>
+            <a href="tel:+13343549888" className="inline-flex min-h-12 items-center gap-2 text-sm font-bold underline-offset-4 hover:underline">
+              <Phone size={16} aria-hidden="true" /> Call the outlet
+            </a>
+          </div>
         </div>
+        <figure className="relative isolate min-h-68 overflow-hidden bg-stone-700 sm:min-h-96">
+          <Image
+            src="/appliance-warehouse.webp"
+            alt=""
+            fill
+            preload
+            sizes="(min-width: 1280px) 680px, (min-width: 1024px) 54vw, 100vw"
+            className="object-cover"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-tr from-black/30 to-transparent" />
+          <figcaption className="absolute right-5 bottom-5 -rotate-4 bg-brand-orange px-5 py-3 text-brand-dark shadow-lg sm:right-8 sm:bottom-8">
+            <span className="block text-xs font-black uppercase tracking-[0.16em]">Save up to</span>
+            <strong className="block font-heading text-6xl leading-none font-black tracking-tighter sm:text-7xl">70%</strong>
+            <span className="block text-right text-xs font-black uppercase tracking-[0.16em]">Off retail</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

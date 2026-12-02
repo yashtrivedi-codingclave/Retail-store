@@ -15,11 +15,11 @@ export default function TopBar() {
 
   return (
     <div className="bg-brand-dark text-white py-2.5 px-4 relative">
-      <div className="max-w-7xl mx-auto flex items-center justify-center gap-6 flex-wrap">
+      <div className="max-w-7xl mx-auto flex items-center justify-center gap-6">
         {items.map(({ icon: Icon, text, href }, i) => (
-          <span key={i} className="flex items-center gap-2 text-xs font-medium">
+          <span key={i} className={i === 0 ? "flex items-center gap-2 text-xs font-bold" : "hidden items-center gap-2 text-xs font-medium sm:flex"}>
             <span className="flex items-center justify-center w-5 h-5 rounded-full bg-brand-orange shrink-0">
-              <Icon className="w-3 h-3 text-white" aria-hidden="true" />
+              <Icon className="w-3 h-3 text-brand-dark" aria-hidden="true" />
             </span>
             {href ? (
               <a href={href} className="hover:text-brand-orange transition-colors">

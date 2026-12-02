@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, Phone, Search, X, Tag } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import MobileNav from "./MobileNav";
 
@@ -46,21 +46,21 @@ export default function Header() {
             aria-label="A1 Liquidation Bargain — Home"
           >
             <span
-              className="flex items-center justify-center w-10 h-10 rounded bg-brand-dark text-white font-heading font-black text-sm shrink-0"
+              className="flex items-center justify-center w-10 h-10 -rotate-3 bg-brand-orange text-brand-dark font-heading font-black text-sm shrink-0"
               aria-hidden="true"
             >
               A1
             </span>
-            <span className="font-heading font-bold text-brand-dark leading-tight hidden sm:block">
+            <span className="font-heading font-bold text-brand-dark leading-tight">
               <span className="text-[15px] block tracking-tight">A1 Liquidation</span>
-              <span className="text-[11px] font-semibold text-brand-orange block -mt-0.5 tracking-wide uppercase">
+              <span className="text-[11px] font-extrabold text-brand-muted block -mt-0.5 tracking-wide uppercase">
                 Bargain
               </span>
             </span>
           </Link>
 
           {/* Search bar — prominent center */}
-          <div className="flex-1 max-w-xl mx-auto hidden md:block">
+          <form action="/shop" role="search" className="mx-auto hidden max-w-xl flex-1 md:block">
             <div
               className={cn(
                 "flex items-center gap-2 border-2 rounded px-3 py-2 bg-brand-surface transition-all duration-200",
@@ -71,15 +71,15 @@ export default function Header() {
             >
               <Search className="w-4 h-4 text-brand-muted shrink-0" aria-hidden="true" />
               <input
-                type="search"
+                type="search" name="q"
                 placeholder="Search appliances…"
-                className="text-sm outline-none bg-transparent flex-1 placeholder:text-brand-muted"
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-brand-muted"
                 aria-label="Search appliances"
                 onFocus={() => setSearchOpen(true)}
                 onBlur={() => setSearchOpen(false)}
               />
             </div>
-          </div>
+          </form>
 
           {/* Right actions */}
           <div className="flex items-center gap-2 ml-auto md:ml-0">
@@ -100,13 +100,13 @@ export default function Header() {
               <span className="hidden lg:inline">(334) 354-9888</span>
             </a>
 
-            <Button
-              render={<Link href="/shop" />}
-              className="hidden sm:flex bg-brand-orange hover:bg-brand-orange-dark text-white font-bold gap-1.5 h-9 rounded px-4 shadow-none"
+            <Link
+              href="/shop"
+              className={cn(buttonVariants({ className: "hidden sm:flex bg-brand-orange hover:bg-brand-orange-dark text-brand-dark font-bold gap-1.5 h-9 rounded px-4 shadow-none" }))}
             >
               <Tag className="w-4 h-4" aria-hidden="true" />
               Shop Deals
-            </Button>
+            </Link>
 
             <button
               className="lg:hidden p-2 rounded text-brand-dark transition-colors hover:bg-brand-surface"
@@ -121,42 +121,41 @@ export default function Header() {
 
         {/* Mobile search bar */}
         {searchOpen && (
-          <div className="md:hidden px-4 pb-3">
+          <form action="/shop" role="search" className="px-4 pb-3 md:hidden">
             <div className="flex items-center gap-2 border-2 border-brand-orange rounded px-3 py-2 bg-brand-surface">
               <Search className="w-4 h-4 text-brand-muted shrink-0" aria-hidden="true" />
               <input
-                type="search"
+                type="search" name="q"
                 placeholder="Search appliances…"
                 autoFocus
-                className="text-sm outline-none bg-transparent flex-1 placeholder:text-brand-muted"
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-brand-muted"
                 aria-label="Search appliances"
-                onBlur={() => setSearchOpen(false)}
               />
-              <button onClick={() => setSearchOpen(false)} className="text-brand-muted" aria-label="Close search">
+              <button type="button" onClick={() => setSearchOpen(false)} className="text-brand-muted" aria-label="Close search">
                 <X className="w-4 h-4" />
               </button>
             </div>
-          </div>
+          </form>
         )}
 
         {/* Category nav strip */}
         <nav
-          className="hidden lg:block bg-brand-dark border-t border-white/5"
+          className="hidden border-t border-brand-border bg-brand-surface lg:block"
           aria-label="Category navigation"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-0 overflow-x-auto">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center flex-wrap justify-center gap-0">
             {categoryLinks.map((cat) => (
               <Link
                 key={cat.href}
                 href={cat.href}
-                className="px-4 py-2.5 text-xs font-semibold text-white/70 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap border-r border-white/5 last:border-r-0"
+                className="px-2.5 py-2.5 text-xs font-semibold text-brand-muted hover:bg-brand-orange hover:text-brand-dark transition-colors whitespace-nowrap border-r border-brand-border last:border-r-0"
               >
                 {cat.label}
               </Link>
             ))}
             <Link
-              href="#bulk-buyers"
-              className="ml-auto px-4 py-2.5 text-xs font-bold text-brand-orange hover:text-white transition-colors whitespace-nowrap"
+              href="/#bulk-buyers"
+              className="px-2.5 py-2.5 text-xs font-bold text-brand-dark hover:bg-brand-orange transition-colors whitespace-nowrap"
             >
               Bulk / Pallet Deals →
             </Link>

@@ -64,7 +64,7 @@ const brands = [
 export default function WhyChooseUs() {
   return (
     <section
-      className="bg-brand-surface py-16 sm:py-20"
+      className="overflow-x-clip bg-brand-surface py-16 sm:py-20"
       aria-labelledby="why-choose-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -77,10 +77,10 @@ export default function WhyChooseUs() {
             whileInView="visible"
             viewport={viewport}
           >
-            <div className="rounded overflow-hidden shadow-xl aspect-[4/3] border border-brand-border">
+            <div className="relative rounded overflow-hidden shadow-xl aspect-[4/3] border border-brand-border">
               <Image
-                src="https://picsum.photos/seed/appliance-store/700/525"
-                alt="A1 Liquidation Bargain showroom with brand-name appliances at discount prices"
+                src="/appliance-warehouse.webp"
+                alt="Illustration of appliances in a warehouse"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -89,13 +89,13 @@ export default function WhyChooseUs() {
             </div>
             {/* Stat card overlay */}
             <motion.div
-              className="absolute -bottom-5 -right-5 bg-white rounded shadow-xl p-5 w-44 border border-brand-border"
+              className="absolute bottom-4 right-4 bg-white rounded shadow-xl p-5 w-44 border border-brand-border"
               initial={{ opacity: 0, scale: 0.9, y: 12 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={viewport}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
-              <p className="font-heading font-extrabold text-brand-orange text-3xl">
+              <p className="font-heading font-extrabold text-brand-dark text-3xl">
                 70%
               </p>
               <p className="text-xs text-brand-muted font-medium mt-1 leading-tight">
@@ -144,7 +144,7 @@ export default function WhyChooseUs() {
                   variants={listItem}
                   className="flex gap-3 group"
                 >
-                  <div className="w-9 h-9 rounded bg-brand-orange/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-brand-orange group-hover:[&>svg]:text-white transition-all duration-200">
+                  <div className="w-9 h-9 rounded bg-brand-orange/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-brand-orange group-hover:[&>svg]:text-brand-dark transition-all duration-200">
                     <Icon className="w-4 h-4 text-brand-orange transition-colors" aria-hidden="true" />
                   </div>
                   <div>

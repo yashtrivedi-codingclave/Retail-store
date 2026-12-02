@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Mail, Phone, Package2, Layers, Home } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 import { fadeUp, staggerContainer, cardItem, viewport } from "@/lib/motion";
 
 const perks = [
@@ -88,21 +89,20 @@ export default function BulkBuyers() {
           whileInView="visible"
           viewport={viewport}
         >
-          <Button
-            render={<a href="mailto:a1liquidationbargain@gmail.com?subject=Bulk%20Pricing%20Inquiry" aria-label="Request bulk pricing via email" />}
-            className="bg-brand-orange hover:bg-brand-orange-dark text-white font-bold h-12 px-8 text-base gap-2 rounded shadow-none transition-all duration-200"
+          <a
+            href="mailto:a1liquidationbargain@gmail.com?subject=Bulk%20Pricing%20Inquiry" aria-label="Request bulk pricing via email"
+            className={cn(buttonVariants({ className: "bg-brand-orange hover:bg-brand-orange-dark text-brand-dark font-bold h-12 px-8 text-base gap-2 rounded shadow-none transition-all duration-200" }))}
           >
             <Mail className="w-4 h-4" aria-hidden="true" />
             Request Bulk Pricing
-          </Button>
-          <Button
-            render={<a href="tel:+13343549888" aria-label="Call to discuss bulk orders" />}
-            variant="outline"
-            className="border-2 border-white/30 text-white hover:bg-white hover:text-brand-dark h-12 px-8 text-base gap-2 font-bold rounded transition-all duration-200"
+          </a>
+          <a
+            href="tel:+13343549888" aria-label="Call to discuss bulk orders"
+            className={cn(buttonVariants({ variant: "ghost", className: "border-2 border-white/30 bg-transparent text-white hover:bg-white hover:text-brand-dark h-12 px-8 text-base gap-2 font-bold rounded transition-all duration-200" }))}
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
             Call +1 (334) 354-9888
-          </Button>
+          </a>
         </motion.div>
       </div>
     </section>

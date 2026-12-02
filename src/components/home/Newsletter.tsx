@@ -111,7 +111,7 @@ export default function Newsletter() {
                   />
                   <Button
                     type="submit"
-                    className="bg-brand-orange hover:bg-brand-orange-dark text-white h-12 px-7 font-bold text-base shrink-0 rounded transition-all duration-200"
+                    className="bg-brand-orange hover:bg-brand-orange-dark text-brand-dark h-12 px-7 font-bold text-base shrink-0 rounded transition-all duration-200"
                     disabled={status === "loading"}
                   >
                     {status === "loading" ? (

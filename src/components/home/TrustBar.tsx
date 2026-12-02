@@ -15,10 +15,10 @@ const items = [
 export default function TrustBar() {
   return (
     <section
-      className="bg-brand-dark border-y border-white/5"
+      className="border-b border-brand-border bg-brand-orange-light"
       aria-label="Why trust A1 Liquidation Bargain"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+      <div className="max-w-7xl mx-auto px-5 py-4 sm:px-10">
         <motion.ul
           className="flex flex-wrap justify-center gap-x-8 gap-y-4"
           variants={staggerFast}
@@ -30,10 +30,10 @@ export default function TrustBar() {
             <motion.li
               key={label}
               variants={listItem}
-              className="flex items-center gap-2.5 text-sm font-semibold text-white/80 group"
+              className="flex items-center gap-2.5 text-sm font-semibold text-brand-dark"
             >
               <span className="flex items-center justify-center w-7 h-7 rounded-full bg-brand-orange shrink-0">
-                <Icon className="w-3.5 h-3.5 text-white" aria-hidden="true" />
+                <Icon className="w-3.5 h-3.5 text-brand-dark" aria-hidden="true" />
               </span>
               {label}
             </motion.li>

@@ -55,7 +55,7 @@ export default function Footer() {
           {/* Col 1: Brand */}
           <div>
             <div className="flex items-center gap-2.5 mb-5">
-              <span className="flex items-center justify-center w-10 h-10 rounded bg-brand-orange text-white font-heading font-black text-sm shrink-0">
+              <span className="flex items-center justify-center w-10 h-10 rounded bg-brand-orange text-brand-dark font-heading font-black text-sm shrink-0">
                 A1
               </span>
               <div>
@@ -166,7 +166,7 @@ export default function Footer() {
                 <span className="flex items-center justify-center w-7 h-7 rounded-full bg-brand-orange/20 shrink-0">
                   <Mail className="w-3.5 h-3.5 text-brand-orange" aria-hidden="true" />
                 </span>
-                a1liquidationbargain@gmail.com
+                <span className="min-w-0 [overflow-wrap:anywhere]">a1liquidationbargain@gmail.com</span>
               </a>
               <div className="flex items-start gap-3 text-white/60">
                 <span className="flex items-center justify-center w-7 h-7 rounded-full bg-brand-orange/20 shrink-0 mt-0.5">

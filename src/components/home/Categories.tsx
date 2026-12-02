@@ -1,88 +1,47 @@
-﻿"use client";
-
-import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import {
+  AirVent, ArrowUpRight, CookingPot, Microwave,
+  Refrigerator, SprayCan, Tv, WashingMachine,
+} from "lucide-react";
 import { categories } from "@/data/homepage";
-import { fadeUp, staggerContainer, cardItem, viewport } from "@/lib/motion";
+
+const categoryIcons = {
+  refrigerators: Refrigerator,
+  "washers-dryers": WashingMachine,
+  "microwaves-ovens": Microwave,
+  "kitchen-appliances": CookingPot,
+  "vacuums-floor-care": SprayCan,
+  "air-conditioners-fans": AirVent,
+  dishwashers: WashingMachine,
+  "tvs-electronics": Tv,
+};
 
 export default function Categories() {
   return (
-    <section
-      className="bg-brand-surface py-16 sm:py-20"
-      aria-labelledby="categories-heading"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <motion.div
-          className="mb-10"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewport}
-        >
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-1 h-7 bg-brand-orange rounded-full shrink-0" aria-hidden="true" />
-            <h2
-              id="categories-heading"
-              className="font-heading font-black text-brand-dark text-3xl sm:text-4xl"
-            >
-              Shop by Category
-            </h2>
-          </div>
-          <p className="text-brand-muted text-base pl-4">
-            Browse our full inventory of discounted home appliances
-          </p>
-        </motion.div>
-
-        <motion.ul
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewport}
-        >
-          {categories.map((cat) => (
-            <motion.li
-              key={cat.slug}
-              variants={cardItem}
-            >
-              <Link
-                href={`/categories/${cat.slug}`}
-                className="group block rounded overflow-hidden bg-white border border-brand-border hover:border-brand-orange/40 shadow-sm hover:shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
-                aria-label={`Browse ${cat.name} — ${cat.itemCount} items available`}
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={cat.image}
-                    alt={cat.name}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-brand-dark/10 to-transparent group-hover:from-brand-dark/80 transition-all duration-300" />
-                </div>
-                <div className="p-4 flex items-center justify-between">
-                  <div>
-                    <p className="font-heading font-bold text-sm text-brand-dark leading-tight">
-                      {cat.name}
-                    </p>
-                    <p className="text-xs text-brand-muted mt-0.5">
-                      {cat.itemCount} items
-                    </p>
+    <section className="bg-brand-surface py-12 sm:py-16" aria-labelledby="categories-heading">
+      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+        <h2 id="categories-heading" className="mb-6 font-heading text-4xl font-black tracking-tight text-brand-dark sm:text-5xl">
+          Shop by category
+        </h2>
+        <ul className="grid grid-cols-2 gap-px border border-brand-border bg-brand-border sm:grid-cols-4 lg:grid-cols-8">
+          {categories.map(({ name, slug }) => {
+            const Icon = categoryIcons[slug as keyof typeof categoryIcons];
+            return (
+              <li key={slug} className="min-w-0">
+                <Link
+                  href={`/categories/${slug}`}
+                  className="group relative flex h-full min-h-25 flex-col justify-between gap-3 bg-white p-3 text-brand-dark transition-colors hover:bg-brand-orange focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+                    <ArrowUpRight size={15} className="text-brand-muted group-hover:text-brand-dark" aria-hidden="true" />
                   </div>
-                  <div className="w-7 h-7 rounded flex items-center justify-center bg-brand-surface group-hover:bg-brand-orange transition-all duration-200 shrink-0">
-                    <ArrowRight
-                      className="w-3.5 h-3.5 text-brand-muted group-hover:text-white transition-colors"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
-              </Link>
-            </motion.li>
-          ))}
-        </motion.ul>
+                  <span className="text-sm leading-snug font-extrabold">{name}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

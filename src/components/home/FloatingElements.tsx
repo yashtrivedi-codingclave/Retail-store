@@ -18,7 +18,7 @@ export default function FloatingElements() {
       {/* Floating Call button — mobile only */}
       <a
         href="tel:+13343549888"
-        className="fixed bottom-6 right-5 z-50 sm:hidden flex items-center gap-2 bg-brand-orange text-white rounded-full px-5 py-3 shadow-lg font-semibold text-sm hover:bg-brand-orange-dark transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange/50"
+        className={cn("fixed bottom-6 right-5 z-50 items-center gap-2 rounded-full bg-brand-orange px-5 py-3 text-sm font-semibold text-brand-dark shadow-lg transition-colors hover:bg-brand-orange-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-orange/50 sm:hidden", showTop ? "flex" : "hidden")}
         aria-label="Call A1 Liquidation Bargain"
       >
         <Phone className="w-4 h-4" aria-hidden="true" />
