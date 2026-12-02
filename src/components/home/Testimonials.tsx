@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import {
   Carousel,
@@ -29,8 +29,6 @@ function StarRating({ rating }: { rating: number }) {
 }
 
 export default function Testimonials() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       className="bg-brand-surface py-16 sm:py-20"
@@ -39,7 +37,7 @@ export default function Testimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
           className="text-center mb-12"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -59,7 +57,7 @@ export default function Testimonials() {
 
         <motion.div
           className="relative px-10"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}

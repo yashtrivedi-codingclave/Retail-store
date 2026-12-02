@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Mail, Phone, Package2, Layers, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fadeUp, staggerContainer, cardItem, viewport } from "@/lib/motion";
@@ -18,8 +18,6 @@ const perks = [
 ];
 
 export default function BulkBuyers() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       id="bulk-buyers"
@@ -39,7 +37,7 @@ export default function BulkBuyers() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
         <motion.div
           className="max-w-2xl mx-auto text-center mb-10"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -66,7 +64,7 @@ export default function BulkBuyers() {
 
         <motion.ul
           className="flex flex-col sm:flex-row justify-center gap-4 mb-10"
-          variants={shouldReduceMotion ? undefined : staggerContainer}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -74,7 +72,7 @@ export default function BulkBuyers() {
           {perks.map(({ icon: Icon, text }) => (
             <motion.li
               key={text}
-              variants={shouldReduceMotion ? undefined : cardItem}
+              variants={cardItem}
               className="flex items-center gap-3 bg-white/10 hover:bg-white/15 border border-white/10 hover:border-white/20 rounded-xl px-5 py-4 text-sm text-white/90 max-w-xs transition-all duration-200 cursor-default"
             >
               <Icon className="w-5 h-5 text-brand-orange shrink-0" aria-hidden="true" />
@@ -85,7 +83,7 @@ export default function BulkBuyers() {
 
         <motion.div
           className="flex flex-wrap gap-4 justify-center"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}

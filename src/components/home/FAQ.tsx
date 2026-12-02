@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Accordion,
   AccordionContent,
@@ -16,8 +16,6 @@ const itemVariant = {
 };
 
 export default function FAQ() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       id="faq"
@@ -27,7 +25,7 @@ export default function FAQ() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <motion.div
           className="text-center mb-10"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -44,7 +42,7 @@ export default function FAQ() {
         </motion.div>
 
         <motion.div
-          variants={shouldReduceMotion ? undefined : staggerContainer}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -53,7 +51,7 @@ export default function FAQ() {
             {faqItems.map((item, idx) => (
               <motion.div
                 key={idx}
-                variants={shouldReduceMotion ? undefined : itemVariant}
+                variants={itemVariant}
               >
                 <AccordionItem value={`faq-${idx}`}>
                   <AccordionTrigger className="text-brand-dark font-semibold text-left hover:text-brand-orange transition-colors">

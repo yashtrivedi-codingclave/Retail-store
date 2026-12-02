@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, Phone, Users, Package, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ease } from "@/lib/motion";
@@ -19,17 +19,13 @@ const badges = [
   { text: "Alabama Local", bg: "bg-brand-navy text-white shadow-brand-navy/30" },
 ];
 
-export default function Hero() {
-  const shouldReduceMotion = useReducedMotion();
+const mk = (delay: number) => ({
+  initial: { opacity: 0, y: 28 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.55, delay, ease },
+});
 
-  const mk = (delay: number) =>
-    shouldReduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 28 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay, ease },
-        };
+export default function Hero() {
 
   return (
     <section
@@ -56,7 +52,7 @@ export default function Hero() {
                 <motion.span
                   aria-hidden="true"
                   className="absolute -bottom-1 left-0 h-0.5 bg-brand-orange/50 rounded-full"
-                  initial={shouldReduceMotion ? undefined : { width: 0 }}
+                  initial={{ width: 0 }}
                   animate={{ width: "100%" }}
                   transition={{ duration: 0.7, delay: 0.5, ease }}
                 />
@@ -101,7 +97,7 @@ export default function Hero() {
 
             {/* Stats */}
             <motion.div
-              initial={shouldReduceMotion ? undefined : { opacity: 0 }}
+              initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.35 }}
               className="flex flex-wrap gap-6 text-sm"
@@ -109,7 +105,7 @@ export default function Hero() {
               {stats.map(({ label, value, icon: Icon }, i) => (
                 <motion.div
                   key={label}
-                  initial={shouldReduceMotion ? undefined : { opacity: 0, x: -12 }}
+                  initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.4, delay: 0.38 + i * 0.08, ease }}
                   className="flex items-center gap-2"
@@ -129,7 +125,7 @@ export default function Hero() {
           {/* Right: Image + badges */}
           <motion.div
             className="relative"
-            initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.1, ease }}
           >
@@ -150,7 +146,7 @@ export default function Hero() {
               {badges.map(({ text, bg }, i) => (
                 <motion.span
                   key={text}
-                  initial={shouldReduceMotion ? undefined : { opacity: 0, x: 16 }}
+                  initial={{ opacity: 0, x: 16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.4, delay: 0.45 + i * 0.1, ease }}
                   className={`${bg} px-3 py-1.5 rounded-full text-xs font-bold shadow-lg whitespace-nowrap`}
@@ -163,7 +159,7 @@ export default function Hero() {
             {/* Decorative elements */}
             <motion.div
               aria-hidden="true"
-              animate={shouldReduceMotion ? undefined : { y: [0, -8, 0] }}
+              animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -bottom-6 -left-6 w-24 h-24 rounded-2xl bg-brand-orange/15 -z-10"
             />

@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { fadeUp, staggerContainer, cardItem, viewport } from "@/lib/motion";
 
@@ -44,8 +44,6 @@ const contacts = [
 ];
 
 export default function ContactCTA() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       className="bg-white py-16 sm:py-20"
@@ -54,7 +52,7 @@ export default function ContactCTA() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
           className="text-center mb-10"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -73,7 +71,7 @@ export default function ContactCTA() {
 
         <motion.div
           className="grid sm:grid-cols-3 gap-5"
-          variants={shouldReduceMotion ? undefined : staggerContainer}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -83,7 +81,7 @@ export default function ContactCTA() {
               <motion.a
                 key={title}
                 href={href}
-                variants={shouldReduceMotion ? undefined : cardItem}
+                variants={cardItem}
                 className={`group flex flex-col gap-4 p-6 rounded border border-brand-border ring-1 ring-transparent ${ring} transition-all duration-300 hover:shadow-md hover:-translate-y-1 ${bg} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange`}
                 aria-label={`${title}: ${value}`}
               >

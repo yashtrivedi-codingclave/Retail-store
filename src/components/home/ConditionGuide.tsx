@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { fadeUp, staggerContainer, cardItem, viewport } from "@/lib/motion";
 
 const grades = [
@@ -46,8 +46,6 @@ const grades = [
 ];
 
 export default function ConditionGuide() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       className="bg-white py-16 sm:py-20"
@@ -56,7 +54,7 @@ export default function ConditionGuide() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
           className="text-center mb-10"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -75,7 +73,7 @@ export default function ConditionGuide() {
 
         <motion.div
           className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
-          variants={shouldReduceMotion ? undefined : staggerContainer}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -83,7 +81,7 @@ export default function ConditionGuide() {
           {grades.map(({ label, badge, description, savings, savingsClass, accent }) => (
             <motion.div
               key={label}
-              variants={shouldReduceMotion ? undefined : cardItem}
+              variants={cardItem}
               className={`bg-brand-surface rounded p-5 border border-brand-border ${accent} flex flex-col gap-3 hover:shadow-md transition-all duration-300 hover:-translate-y-1`}
             >
               <span

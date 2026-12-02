@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Eye, AlertCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -56,8 +56,6 @@ const cardVariant = {
 
 export default function FeaturedDeals() {
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
-  const shouldReduceMotion = useReducedMotion();
-
   const filtered =
     activeFilter === "All"
       ? featuredProducts
@@ -74,7 +72,7 @@ export default function FeaturedDeals() {
         {/* Header */}
         <motion.div
           className="flex items-end justify-between mb-8 flex-wrap gap-4"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -106,7 +104,7 @@ export default function FeaturedDeals() {
           className="flex gap-2 flex-wrap mb-8"
           role="group"
           aria-label="Filter deals by category"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -144,11 +142,11 @@ export default function FeaturedDeals() {
                   <motion.li
                     key={product.id}
                     custom={i}
-                    variants={shouldReduceMotion ? undefined : cardVariant}
+                    variants={cardVariant}
                     initial="hidden"
                     animate="visible"
                     exit="exit"
-                    layout={!shouldReduceMotion}
+                    layout={true}
                     className="w-64 sm:w-auto shrink-0 sm:shrink"
                   >
                     <article className="bg-white rounded border border-brand-border hover:border-brand-orange/40 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full overflow-hidden group">

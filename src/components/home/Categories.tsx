@@ -1,15 +1,13 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { categories } from "@/data/homepage";
 import { fadeUp, staggerContainer, cardItem, viewport } from "@/lib/motion";
 
 export default function Categories() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       className="bg-brand-surface py-16 sm:py-20"
@@ -18,7 +16,7 @@ export default function Categories() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
           className="mb-10"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -39,7 +37,7 @@ export default function Categories() {
 
         <motion.ul
           className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
-          variants={shouldReduceMotion ? undefined : staggerContainer}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -47,7 +45,7 @@ export default function Categories() {
           {categories.map((cat) => (
             <motion.li
               key={cat.slug}
-              variants={shouldReduceMotion ? undefined : cardItem}
+              variants={cardItem}
             >
               <Link
                 href={`/categories/${cat.slug}`}

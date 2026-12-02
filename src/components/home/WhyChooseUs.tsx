@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   DollarSign,
   Award,
@@ -62,8 +62,6 @@ const brands = [
 ];
 
 export default function WhyChooseUs() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       className="bg-brand-surface py-16 sm:py-20"
@@ -74,7 +72,7 @@ export default function WhyChooseUs() {
           {/* Image side */}
           <motion.div
             className="relative order-2 lg:order-1"
-            variants={shouldReduceMotion ? undefined : slideLeft}
+            variants={slideLeft}
             initial="hidden"
             whileInView="visible"
             viewport={viewport}
@@ -92,7 +90,7 @@ export default function WhyChooseUs() {
             {/* Stat card overlay */}
             <motion.div
               className="absolute -bottom-5 -right-5 bg-white rounded shadow-xl p-5 w-44 border border-brand-border"
-              initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.9, y: 12 }}
+              initial={{ opacity: 0, scale: 0.9, y: 12 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={viewport}
               transition={{ duration: 0.5, delay: 0.3 }}
@@ -113,7 +111,7 @@ export default function WhyChooseUs() {
           {/* Copy side */}
           <motion.div
             className="order-1 lg:order-2"
-            variants={shouldReduceMotion ? undefined : slideRight}
+            variants={slideRight}
             initial="hidden"
             whileInView="visible"
             viewport={viewport}
@@ -135,7 +133,7 @@ export default function WhyChooseUs() {
 
             <motion.ul
               className="grid sm:grid-cols-2 gap-5 mb-8"
-              variants={shouldReduceMotion ? undefined : staggerContainer}
+              variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
               viewport={viewport}
@@ -143,7 +141,7 @@ export default function WhyChooseUs() {
               {benefits.map(({ icon: Icon, title, description }) => (
                 <motion.li
                   key={title}
-                  variants={shouldReduceMotion ? undefined : listItem}
+                  variants={listItem}
                   className="flex gap-3 group"
                 >
                   <div className="w-9 h-9 rounded bg-brand-orange/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-brand-orange group-hover:[&>svg]:text-white transition-all duration-200">
@@ -162,7 +160,7 @@ export default function WhyChooseUs() {
             </motion.ul>
 
             <motion.div
-              variants={shouldReduceMotion ? undefined : fadeUp}
+              variants={fadeUp}
               initial="hidden"
               whileInView="visible"
               viewport={viewport}

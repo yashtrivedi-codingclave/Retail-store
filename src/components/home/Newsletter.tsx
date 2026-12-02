@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Bell, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,8 +11,6 @@ export default function Newsletter() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
-  const shouldReduceMotion = useReducedMotion();
-
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErrorMsg("");
@@ -42,7 +40,7 @@ export default function Newsletter() {
 
       <div className="max-w-xl mx-auto px-4 sm:px-6 text-center relative">
         <motion.div
-          variants={shouldReduceMotion ? undefined : scaleIn}
+          variants={scaleIn}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -52,7 +50,7 @@ export default function Newsletter() {
         </motion.div>
 
         <motion.div
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -70,7 +68,7 @@ export default function Newsletter() {
         </motion.div>
 
         <motion.div
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -79,7 +77,7 @@ export default function Newsletter() {
             {status === "success" ? (
               <motion.div
                 key="success"
-                initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex flex-col items-center gap-3 text-white py-4"
                 role="status"
@@ -96,7 +94,7 @@ export default function Newsletter() {
                 onSubmit={handleSubmit}
                 noValidate
                 aria-label="Subscribe to deal alerts"
-                initial={shouldReduceMotion ? undefined : { opacity: 0 }}
+                initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
               >
                 <div className="flex flex-col sm:flex-row gap-3">

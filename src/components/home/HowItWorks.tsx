@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ShoppingCart, ClipboardCheck, Percent } from "lucide-react";
 import { fadeUp, staggerContainer, viewport, ease } from "@/lib/motion";
 
@@ -38,8 +38,6 @@ const stepVariant = {
 };
 
 export default function HowItWorks() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section
       className="bg-brand-surface py-16 sm:py-20"
@@ -48,7 +46,7 @@ export default function HowItWorks() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
           className="text-center mb-12"
-          variants={shouldReduceMotion ? undefined : fadeUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -67,7 +65,7 @@ export default function HowItWorks() {
 
         <motion.ol
           className="grid md:grid-cols-3 gap-8 relative"
-          variants={shouldReduceMotion ? undefined : staggerContainer}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
@@ -82,12 +80,12 @@ export default function HowItWorks() {
             <motion.li
               key={step}
               custom={i}
-              variants={shouldReduceMotion ? undefined : stepVariant}
+              variants={stepVariant}
               className="flex flex-col items-center text-center relative z-10"
             >
               <motion.div
                 className="relative mb-6"
-                whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
                 <div className="w-20 h-20 rounded bg-white border border-brand-border shadow-sm hover:shadow-md hover:border-brand-orange/40 transition-all duration-300 flex items-center justify-center group cursor-default">
