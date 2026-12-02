@@ -190,6 +190,15 @@ export default function Footer() {
           </p>
         </div>
       </div>
+      <p className="border-t border-white/10 px-4 py-4 text-center text-sm text-white/70">
+        Website by{" "}
+        <a
+          href="https://www.codivrasolutions.in/"
+          className="font-semibold text-brand-orange underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          Codivra Solutions
+        </a>
+      </p>
     </footer>
   );
 }
