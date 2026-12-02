@@ -1,4 +1,8 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
+import { fadeUp, staggerContainer, cardItem, viewport } from "@/lib/motion";
 
 const contacts = [
   {
@@ -11,6 +15,7 @@ const contacts = [
     bg: "bg-brand-orange/5 hover:bg-brand-orange/10",
     iconBg: "bg-brand-orange/10",
     iconColor: "text-brand-orange",
+    ring: "hover:ring-brand-orange/20",
   },
   {
     icon: Mail,
@@ -22,6 +27,7 @@ const contacts = [
     bg: "bg-brand-green/5 hover:bg-brand-green/10",
     iconBg: "bg-brand-green/10",
     iconColor: "text-brand-green",
+    ring: "hover:ring-brand-green/20",
   },
   {
     icon: MapPin,
@@ -33,17 +39,26 @@ const contacts = [
     bg: "bg-brand-navy/5 hover:bg-brand-navy/10",
     iconBg: "bg-brand-navy/10",
     iconColor: "text-brand-navy",
+    ring: "hover:ring-brand-navy/20",
   },
 ];
 
 export default function ContactCTA() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       className="bg-brand-bg py-16 sm:py-20"
       aria-labelledby="contact-cta-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10">
+        <motion.div
+          className="text-center mb-10"
+          variants={shouldReduceMotion ? undefined : fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           <h2
             id="contact-cta-heading"
             className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-3"
@@ -54,18 +69,25 @@ export default function ContactCTA() {
             Our team is ready to help you find the right appliance at the right
             price.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid sm:grid-cols-3 gap-5">
+        <motion.div
+          className="grid sm:grid-cols-3 gap-5"
+          variants={shouldReduceMotion ? undefined : staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           {contacts.map(
-            ({ icon: Icon, title, value, description, href, cta, bg, iconBg, iconColor }) => (
-              <a
+            ({ icon: Icon, title, value, description, href, cta, bg, iconBg, iconColor, ring }) => (
+              <motion.a
                 key={title}
                 href={href}
-                className={`group flex flex-col gap-4 p-6 rounded-2xl border border-slate-100 transition-colors ${bg} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange`}
+                variants={shouldReduceMotion ? undefined : cardItem}
+                className={`group flex flex-col gap-4 p-6 rounded-2xl border border-slate-100 ring-1 ring-transparent ${ring} transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${bg} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange`}
                 aria-label={`${title}: ${value}`}
               >
-                <div className={`w-12 h-12 rounded-xl ${iconBg} flex items-center justify-center`}>
+                <div className={`w-12 h-12 rounded-xl ${iconBg} flex items-center justify-center group-hover:scale-110 transition-transform duration-200`}>
                   <Icon className={`w-6 h-6 ${iconColor}`} aria-hidden="true" />
                 </div>
                 <div className="flex-1">
@@ -80,10 +102,10 @@ export default function ContactCTA() {
                 <span className="text-sm font-semibold text-brand-navy group-hover:underline underline-offset-4">
                   {cta} →
                 </span>
-              </a>
+              </motion.a>
             )
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

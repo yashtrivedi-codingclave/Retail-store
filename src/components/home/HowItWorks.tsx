@@ -1,4 +1,8 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { ShoppingCart, ClipboardCheck, Percent } from "lucide-react";
+import { fadeUp, staggerContainer, viewport, ease } from "@/lib/motion";
 
 const steps = [
   {
@@ -24,14 +28,31 @@ const steps = [
   },
 ];
 
+const stepVariant = {
+  hidden: { opacity: 0, y: 36 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, delay: i * 0.15, ease },
+  }),
+};
+
 export default function HowItWorks() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       className="bg-brand-bg py-16 sm:py-20"
       aria-labelledby="how-it-works-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-12">
+        <motion.div
+          className="text-center mb-12"
+          variants={shouldReduceMotion ? undefined : fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           <h2
             id="how-it-works-heading"
             className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-3"
@@ -42,40 +63,55 @@ export default function HowItWorks() {
             Three simple steps from our warehouse to your home — with real
             savings at every stage.
           </p>
-        </div>
+        </motion.div>
 
-        <ol className="grid md:grid-cols-3 gap-8 relative">
+        <motion.ol
+          className="grid md:grid-cols-3 gap-8 relative"
+          variants={shouldReduceMotion ? undefined : staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           {/* Connecting line (desktop only) */}
           <div
             className="hidden md:block absolute top-10 left-[calc(16.67%+2rem)] right-[calc(16.67%+2rem)] h-0.5 bg-gradient-to-r from-brand-orange via-brand-orange/50 to-brand-orange"
             aria-hidden="true"
           />
 
-          {steps.map(({ step, icon: Icon, title, description }) => (
-            <li
+          {steps.map(({ step, icon: Icon, title, description }, i) => (
+            <motion.li
               key={step}
+              custom={i}
+              variants={shouldReduceMotion ? undefined : stepVariant}
               className="flex flex-col items-center text-center relative z-10"
             >
-              <div className="relative mb-6">
-                <div className="w-20 h-20 rounded-2xl bg-white shadow-md flex items-center justify-center">
-                  <Icon className="w-9 h-9 text-brand-orange" aria-hidden="true" />
+              <motion.div
+                className="relative mb-6"
+                whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="w-20 h-20 rounded-2xl bg-white shadow-md hover:shadow-xl transition-shadow duration-300 flex items-center justify-center group cursor-default">
+                  <Icon
+                    className="w-9 h-9 text-brand-orange group-hover:scale-110 transition-transform duration-200"
+                    aria-hidden="true"
+                  />
                 </div>
                 <span
-                  className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-brand-navy text-white text-xs font-bold flex items-center justify-center"
+                  className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-brand-navy text-white text-xs font-bold flex items-center justify-center ring-2 ring-brand-bg"
                   aria-hidden="true"
                 >
                   {step}
                 </span>
-              </div>
+              </motion.div>
               <h3 className="font-heading font-bold text-brand-navy text-xl mb-3">
                 {title}
               </h3>
               <p className="text-brand-muted text-sm leading-relaxed max-w-xs">
                 {description}
               </p>
-            </li>
+            </motion.li>
           ))}
-        </ol>
+        </motion.ol>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { Star } from "lucide-react";
 import {
   Carousel,
@@ -9,6 +10,7 @@ import {
   CarouselNext,
 } from "@/components/ui/carousel";
 import { testimonials } from "@/data/homepage";
+import { fadeUp, viewport } from "@/lib/motion";
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -27,13 +29,21 @@ function StarRating({ rating }: { rating: number }) {
 }
 
 export default function Testimonials() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       className="bg-brand-bg py-16 sm:py-20"
       aria-labelledby="testimonials-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-12">
+        <motion.div
+          className="text-center mb-12"
+          variants={shouldReduceMotion ? undefined : fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           <h2
             id="testimonials-heading"
             className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-3"
@@ -45,9 +55,15 @@ export default function Testimonials() {
             <span className="font-bold text-brand-text">4.9 ★</span> average
             rating across hundreds of reviews
           </p>
-        </div>
+        </motion.div>
 
-        <div className="relative px-10">
+        <motion.div
+          className="relative px-10"
+          variants={shouldReduceMotion ? undefined : fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           <Carousel
             opts={{ align: "start", loop: true }}
             aria-label="Customer testimonials"
@@ -58,16 +74,23 @@ export default function Testimonials() {
                   key={t.name}
                   className="basis-full sm:basis-1/2 lg:basis-1/3"
                 >
-                  <article className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 h-full flex flex-col gap-4">
+                  <article className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 h-full flex flex-col gap-4">
                     <StarRating rating={t.rating} />
-                    <blockquote className="text-brand-text text-sm leading-relaxed flex-1">
+                    <blockquote className="text-brand-text text-sm leading-relaxed flex-1 italic">
                       &ldquo;{t.quote}&rdquo;
                     </blockquote>
-                    <div>
-                      <p className="font-heading font-semibold text-brand-navy text-sm">
-                        {t.name}
-                      </p>
-                      <p className="text-xs text-brand-muted">{t.city}</p>
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-brand-navy/10 flex items-center justify-center shrink-0">
+                        <span className="font-heading font-bold text-brand-navy text-xs">
+                          {t.name[0]}
+                        </span>
+                      </div>
+                      <div>
+                        <p className="font-heading font-semibold text-brand-navy text-sm">
+                          {t.name}
+                        </p>
+                        <p className="text-xs text-brand-muted">{t.city}</p>
+                      </div>
                     </div>
                   </article>
                 </CarouselItem>
@@ -76,7 +99,7 @@ export default function Testimonials() {
             <CarouselPrevious aria-label="Previous testimonial" />
             <CarouselNext aria-label="Next testimonial" />
           </Carousel>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

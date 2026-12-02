@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   DollarSign,
   Award,
@@ -7,6 +10,7 @@ import {
   Headphones,
   RefreshCw,
 } from "lucide-react";
+import { slideLeft, slideRight, staggerContainer, listItem, fadeUp, viewport } from "@/lib/motion";
 
 const benefits = [
   {
@@ -58,6 +62,8 @@ const brands = [
 ];
 
 export default function WhyChooseUs() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       className="bg-brand-bg py-16 sm:py-20"
@@ -66,8 +72,14 @@ export default function WhyChooseUs() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Image side */}
-          <div className="relative order-2 lg:order-1">
-            <div className="rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
+          <motion.div
+            className="relative order-2 lg:order-1"
+            variants={shouldReduceMotion ? undefined : slideLeft}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+          >
+            <div className="rounded-2xl overflow-hidden shadow-xl aspect-[4/3] ring-1 ring-brand-navy/8">
               <Image
                 src="https://picsum.photos/seed/appliance-store/700/525"
                 alt="A1 Liquidation Bargain showroom with brand-name appliances at discount prices"
@@ -78,22 +90,34 @@ export default function WhyChooseUs() {
               />
             </div>
             {/* Stat card overlay */}
-            <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-lg p-5 w-44">
+            <motion.div
+              className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-xl p-5 w-44 border border-slate-100"
+              initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.9, y: 12 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={viewport}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
               <p className="font-heading font-extrabold text-brand-orange text-3xl">
                 70%
               </p>
               <p className="text-xs text-brand-muted font-medium mt-1 leading-tight">
                 Maximum savings vs. original retail
               </p>
-            </div>
+            </motion.div>
             <div
               className="absolute -top-5 -left-5 w-20 h-20 rounded-2xl bg-brand-orange/15 -z-10"
               aria-hidden="true"
             />
-          </div>
+          </motion.div>
 
           {/* Copy side */}
-          <div className="order-1 lg:order-2">
+          <motion.div
+            className="order-1 lg:order-2"
+            variants={shouldReduceMotion ? undefined : slideRight}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+          >
             <h2
               id="why-choose-heading"
               className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-4"
@@ -106,10 +130,20 @@ export default function WhyChooseUs() {
               Here&apos;s what makes us different.
             </p>
 
-            <ul className="grid sm:grid-cols-2 gap-5 mb-8">
+            <motion.ul
+              className="grid sm:grid-cols-2 gap-5 mb-8"
+              variants={shouldReduceMotion ? undefined : staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewport}
+            >
               {benefits.map(({ icon: Icon, title, description }) => (
-                <li key={title} className="flex gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-brand-orange/10 flex items-center justify-center shrink-0 mt-0.5">
+                <motion.li
+                  key={title}
+                  variants={shouldReduceMotion ? undefined : listItem}
+                  className="flex gap-3 group"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-brand-orange/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-brand-orange/20 transition-colors duration-200">
                     <Icon className="w-4 h-4 text-brand-orange" aria-hidden="true" />
                   </div>
                   <div>
@@ -120,11 +154,16 @@ export default function WhyChooseUs() {
                       {description}
                     </p>
                   </div>
-                </li>
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
 
-            <div>
+            <motion.div
+              variants={shouldReduceMotion ? undefined : fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewport}
+            >
               <p className="text-xs text-brand-muted uppercase tracking-widest font-semibold mb-3">
                 Brands We Carry
               </p>
@@ -132,14 +171,14 @@ export default function WhyChooseUs() {
                 {brands.map((brand) => (
                   <span
                     key={brand}
-                    className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-brand-text"
+                    className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-brand-text hover:border-brand-orange/40 hover:text-brand-orange transition-colors duration-200 cursor-default"
                   >
                     {brand}
                   </span>
                 ))}
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

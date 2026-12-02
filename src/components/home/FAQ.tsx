@@ -1,3 +1,6 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Accordion,
   AccordionContent,
@@ -5,8 +8,16 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { faqItems } from "@/data/homepage";
+import { fadeUp, staggerContainer, viewport, ease } from "@/lib/motion";
+
+const itemVariant = {
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease } },
+};
 
 export default function FAQ() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="faq"
@@ -14,7 +25,13 @@ export default function FAQ() {
       aria-labelledby="faq-heading"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10">
+        <motion.div
+          className="text-center mb-10"
+          variants={shouldReduceMotion ? undefined : fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           <h2
             id="faq-heading"
             className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-3"
@@ -24,20 +41,32 @@ export default function FAQ() {
           <p className="text-brand-muted text-lg">
             Everything you need to know before you shop.
           </p>
-        </div>
+        </motion.div>
 
-        <Accordion>
-          {faqItems.map((item, idx) => (
-            <AccordionItem key={idx} value={`faq-${idx}`}>
-              <AccordionTrigger className="text-brand-text font-medium text-left">
-                {item.question}
-              </AccordionTrigger>
-              <AccordionContent>
-                <p className="text-brand-muted leading-relaxed">{item.answer}</p>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        <motion.div
+          variants={shouldReduceMotion ? undefined : staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
+          <Accordion>
+            {faqItems.map((item, idx) => (
+              <motion.div
+                key={idx}
+                variants={shouldReduceMotion ? undefined : itemVariant}
+              >
+                <AccordionItem value={`faq-${idx}`}>
+                  <AccordionTrigger className="text-brand-text font-medium text-left hover:text-brand-navy transition-colors">
+                    {item.question}
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <p className="text-brand-muted leading-relaxed">{item.answer}</p>
+                  </AccordionContent>
+                </AccordionItem>
+              </motion.div>
+            ))}
+          </Accordion>
+        </motion.div>
       </div>
     </section>
   );

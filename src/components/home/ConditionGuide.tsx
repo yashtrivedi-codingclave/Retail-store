@@ -1,3 +1,8 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { fadeUp, staggerContainer, cardItem, viewport } from "@/lib/motion";
+
 const grades = [
   {
     label: "New / Open Box",
@@ -6,6 +11,7 @@ const grades = [
       "Unused appliance with packaging that was opened or damaged. The product itself has never been used and is in perfect working condition.",
     savings: "Save 20–40%",
     savingsClass: "text-blue-700",
+    accent: "hover:border-blue-200",
   },
   {
     label: "Like New",
@@ -14,6 +20,7 @@ const grades = [
       "Minimal to no visible signs of use. Fully functional and cosmetically near-perfect. Harder to distinguish from new.",
     savings: "Save 30–50%",
     savingsClass: "text-brand-green",
+    accent: "hover:border-green-200",
   },
   {
     label: "Customer Return – Tested",
@@ -25,6 +32,7 @@ const grades = [
       "Returned by a previous buyer, fully tested and confirmed working by our team. May have minor signs of use.",
     savings: "Save 40–60%",
     savingsClass: "text-amber-700",
+    accent: "hover:border-amber-200",
   },
   {
     label: "Scratch & Dent",
@@ -33,17 +41,26 @@ const grades = [
       "Works perfectly — just has cosmetic marks like scratches, dents, or scuffs. The best value category for buyers who care more about function than looks.",
     savings: "Save 50–70%",
     savingsClass: "text-purple-700",
+    accent: "hover:border-purple-200",
   },
 ];
 
 export default function ConditionGuide() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       className="bg-white py-16 sm:py-20"
       aria-labelledby="condition-guide-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10">
+        <motion.div
+          className="text-center mb-10"
+          variants={shouldReduceMotion ? undefined : fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           <h2
             id="condition-guide-heading"
             className="font-heading font-bold text-brand-navy text-3xl sm:text-4xl mb-3"
@@ -54,13 +71,20 @@ export default function ConditionGuide() {
             Every item is clearly labeled so you always know exactly what
             you&apos;re buying — no surprises.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {grades.map(({ label, badge, description, savings, savingsClass }) => (
-            <div
+        <motion.div
+          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          variants={shouldReduceMotion ? undefined : staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
+          {grades.map(({ label, badge, description, savings, savingsClass, accent }) => (
+            <motion.div
               key={label}
-              className="bg-brand-bg rounded-2xl p-5 border border-slate-100 flex flex-col gap-3"
+              variants={shouldReduceMotion ? undefined : cardItem}
+              className={`bg-brand-bg rounded-2xl p-5 border border-slate-100 ${accent} flex flex-col gap-3 hover:shadow-lg transition-all duration-300 hover:-translate-y-1`}
             >
               <span
                 className={`self-start text-xs font-semibold px-3 py-1 rounded-full ${badge.className}`}
@@ -71,9 +95,9 @@ export default function ConditionGuide() {
                 {description}
               </p>
               <p className={`text-sm font-bold ${savingsClass}`}>{savings}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
