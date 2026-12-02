@@ -12,7 +12,7 @@ export default function Hero() {
             <MapPin size={15} aria-hidden="true" />
             Alabama appliance outlet
           </div>
-          <h1 id="hero-heading" className="font-heading text-[clamp(2.65rem,13vw,4rem)] lg:text-[clamp(3.75rem,7vw,6.2rem)] font-black leading-[0.9] tracking-[-0.07em]">
+          <h1 id="hero-heading" className="font-heading text-[clamp(2.5rem,11vw,4.15rem)] lg:text-[clamp(3.5rem,5.65vw,5.4rem)] font-black leading-[0.97] tracking-[-0.055em]">
             Big brands.{" "}<br />
             <span className="text-brand-orange">Small prices.</span>
           </h1>

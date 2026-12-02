@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
-import { Jost, Mulish } from "next/font/google";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import "./globals.css";
 import TopBar from "@/components/layout/TopBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MotionProvider from "@/components/MotionProvider";
 
-const jost = Jost({
-  variable: "--font-jost",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
-const mulish = Mulish({
-  variable: "--font-mulish",
+const geist = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -81,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${jost.variable} ${mulish.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${geist.variable} h-full antialiased`}
     >
       <head>
         <script
