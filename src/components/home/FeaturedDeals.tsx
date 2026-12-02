@@ -86,7 +86,7 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
               </Heading>
             </div>
             <p className="mt-2 text-brand-muted">
-              {isCatalog ? "Browse sample listings" : "Sample products and pricing"}
+              Confirm pricing and availability with the store.
             </p>
           </div>
           {!isCatalog && (

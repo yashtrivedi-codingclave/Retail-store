@@ -17,7 +17,7 @@ export default function ProductGallery({ image, title }: { image: string; title:
     <div className="min-w-0">
       <figure className="relative aspect-square overflow-hidden bg-brand-surface">
         <Image src={image} alt={`${title}, ${views[selected].label.toLowerCase()} illustration`} fill sizes="(min-width: 768px) 50vw, 100vw" className={cn("object-contain motion-safe:transition-transform motion-safe:duration-300", views[selected].position)} />
-        <figcaption className="absolute bottom-3 left-3 bg-white/95 px-2 py-1 text-xs text-brand-muted">Illustrative image · detail views are crops</figcaption>
+        <figcaption className="absolute bottom-3 left-3 bg-white/95 px-2 py-1 text-xs text-brand-muted">Image for reference</figcaption>
       </figure>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Product image views">
         {views.map(({ label }, index) => (

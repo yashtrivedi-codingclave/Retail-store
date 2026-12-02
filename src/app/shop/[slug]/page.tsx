@@ -29,7 +29,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className="mb-2 text-sm font-bold tracking-widest text-brand-muted uppercase">{product.brand}</p>
           <h1 className="font-heading text-3xl leading-tight font-black tracking-tight sm:text-5xl">{product.title}</h1>
           <div className="my-5">
-            <p className="mb-2 text-xs font-bold tracking-wider text-brand-muted uppercase">Sample pricing</p>
+            <p className="mb-2 text-xs font-bold tracking-wider text-brand-muted uppercase">Indicative pricing</p>
             <strong className="font-heading text-5xl leading-none font-black tracking-tight">{formatPrice(product.salePrice)}</strong>
             <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
               <del className="text-brand-muted">{formatPrice(product.retailPrice)} retail</del>
@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </div>
               <div className="grid gap-1 pt-2 sm:grid-cols-[8rem_1fr]">
                 <dt className="flex items-center gap-2 font-bold"><Package size={16} aria-hidden="true" /> Availability</dt>
-                <dd className="text-brand-muted">Sample listing. Stock to be confirmed by the store.</dd>
+                <dd className="text-brand-muted">Confirm current stock with the store.</dd>
               </div>
             </dl>
           </div>
