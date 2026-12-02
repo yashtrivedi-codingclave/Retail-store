@@ -125,109 +125,107 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
         </motion.div>
 
         {/* Product grid */}
-        <div className="overflow-x-auto pb-4 -mx-4 px-4 sm:overflow-visible sm:mx-0 sm:px-0">
-          <ul
-            className="flex gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-4 w-max sm:w-auto"
-            aria-label="Featured deals"
-          >
-            <AnimatePresence mode="popLayout">
-              {filtered.map((product, i) => {
-                const saving = savingsPercent(product.retailPrice, product.salePrice);
-                const cond = conditionConfig[product.condition];
-                const lowStock = product.stock <= 3;
+        <ul
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          aria-label="Featured deals"
+        >
+          <AnimatePresence mode="popLayout">
+            {filtered.map((product, i) => {
+              const saving = savingsPercent(product.retailPrice, product.salePrice);
+              const cond = conditionConfig[product.condition];
+              const lowStock = product.stock <= 3;
 
-                return (
-                  <motion.li
-                    key={product.id}
-                    custom={i}
-                    variants={cardVariant}
-                    initial="hidden"
-                    animate="visible"
-                    exit="exit"
-                    layout={true}
-                    className="w-64 sm:w-auto shrink-0 sm:shrink"
-                  >
-                    <article className="group flex h-full flex-col overflow-hidden border border-brand-border bg-white transition-colors hover:border-brand-dark">
-                      {/* Image */}
-                      <div className="relative aspect-square overflow-hidden bg-brand-surface">
-                        <Image
-                          src={product.image}
-                          alt=""
-                          fill
-                          className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
-                          sizes="(max-width: 640px) 256px, (max-width: 1024px) 50vw, 25vw"
-                          loading="lazy"
-                        />
-                        {/* Save badge */}
-                        <span className="absolute top-3 left-3 bg-brand-orange px-2.5 py-1 text-xs font-black uppercase tracking-wider text-brand-dark">
-                          Save {saving}%
+              return (
+                <motion.li
+                  key={product.id}
+                  custom={i}
+                  variants={cardVariant}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                  layout={true}
+                  className="min-w-0"
+                >
+                  <article className="group flex h-full flex-col overflow-hidden border border-brand-border bg-white transition-colors hover:border-brand-dark">
+                    {/* Image */}
+                    <div className="relative aspect-square overflow-hidden bg-brand-surface">
+                      <Image
+                        src={product.image}
+                        alt=""
+                        fill
+                        className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                        sizes="(max-width: 640px) 256px, (max-width: 1024px) 50vw, 25vw"
+                        loading="lazy"
+                      />
+                      {/* Save badge */}
+                      <span className="absolute top-3 left-3 bg-brand-orange px-2.5 py-1 text-xs font-black uppercase tracking-wider text-brand-dark">
+                        Save {saving}%
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col flex-1 p-4 gap-3">
+                      {/* Brand + Condition */}
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="text-xs font-bold text-brand-muted uppercase tracking-wider">
+                          {product.brand}
+                        </span>
+                        <span
+                          className={cn(
+                            "text-xs font-medium border rounded-full px-2 py-0.5",
+                            cond.className
+                          )}
+                        >
+                          {cond.label}
                         </span>
                       </div>
 
-                      <div className="flex flex-col flex-1 p-4 gap-3">
-                        {/* Brand + Condition */}
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <span className="text-xs font-bold text-brand-muted uppercase tracking-wider">
-                            {product.brand}
+                      {/* Title */}
+                      <p className="flex-1 font-heading text-lg leading-tight font-bold text-brand-text">
+                        {product.title}
+                      </p>
+
+                      {/* Pricing */}
+                      <div>
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-heading text-2xl font-black text-brand-dark">
+                            {formatPrice(product.salePrice)}
                           </span>
-                          <span
-                            className={cn(
-                              "text-xs font-medium border rounded-full px-2 py-0.5",
-                              cond.className
-                            )}
-                          >
-                            {cond.label}
+                          <span className="text-sm text-brand-muted line-through">
+                            {formatPrice(product.retailPrice)}
                           </span>
                         </div>
-
-                        {/* Title */}
-                        <p className="flex-1 font-heading text-lg leading-tight font-bold text-brand-text">
-                          {product.title}
-                        </p>
-
-                        {/* Pricing */}
-                        <div>
-                          <div className="flex items-baseline gap-2">
-                            <span className="font-heading text-2xl font-black text-brand-dark">
-                              {formatPrice(product.salePrice)}
-                            </span>
-                            <span className="text-sm text-brand-muted line-through">
-                              {formatPrice(product.retailPrice)}
-                            </span>
-                          </div>
-                          {lowStock && (
-                            <p className="text-xs text-red-600 font-medium flex items-center gap-1 mt-1">
-                              <AlertCircle className="w-3 h-3" aria-hidden="true" />
-                              Only {product.stock} left!
-                            </p>
-                          )}
-                        </div>
-
-                        {/* Buttons */}
-                        <div className="flex gap-2 mt-auto">
-                          <Link
-                            href={`/shop/${product.slug}`}
-                            className={cn(buttonVariants({ variant: "outline", className: "flex-1 h-9 text-xs font-bold border-2 border-brand-dark/20 text-brand-dark hover:bg-brand-dark hover:text-white rounded transition-all duration-200" }))}
-                          >
-                            <Eye className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
-                            View Details
-                          </Link>
-                          <a
-                            href="tel:+13343549888"
-                            className={cn(buttonVariants({ className: "flex-1 h-9 text-xs font-bold bg-brand-orange hover:bg-brand-orange-dark text-brand-dark rounded transition-all duration-200" }))}
-                          >
-                            <Phone className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
-                            Call to Order
-                          </a>
-                        </div>
+                        {lowStock && (
+                          <p className="text-xs text-red-600 font-medium flex items-center gap-1 mt-1">
+                            <AlertCircle className="w-3 h-3" aria-hidden="true" />
+                            Only {product.stock} left!
+                          </p>
+                        )}
                       </div>
-                    </article>
-                  </motion.li>
-                );
-              })}
-            </AnimatePresence>
-          </ul>
-        </div>
+
+                      {/* Buttons */}
+                      <div className="mt-auto grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+                        <Link
+                          href={`/shop/${product.slug}`}
+                          className={cn(buttonVariants({ variant: "outline", className: "min-h-11 px-2 text-xs font-bold border-2 border-brand-dark/20 text-brand-dark hover:bg-brand-dark hover:text-white rounded transition-all duration-200" }))}
+                        >
+                          <Eye className="size-3.5" aria-hidden="true" />
+                          View Details
+                        </Link>
+                        <a
+                          href="tel:+13343549888"
+                          className={cn(buttonVariants({ className: "min-h-11 px-2 text-xs font-bold bg-brand-orange hover:bg-brand-orange-dark text-brand-dark rounded transition-all duration-200" }))}
+                        >
+                          <Phone className="size-3.5" aria-hidden="true" />
+                          Call to Order
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </motion.li>
+              );
+            })}
+          </AnimatePresence>
+        </ul>
 
         {filtered.length === 0 && (
           <motion.p

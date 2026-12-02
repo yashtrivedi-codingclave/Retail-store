@@ -32,7 +32,7 @@ export default function BulkBuyers() {
       />
       <div
         aria-hidden="true"
-        className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-white/3 blur-3xl pointer-events-none"
+        className="absolute -bottom-32 right-0 w-96 h-96 rounded-full bg-white/3 blur-3xl pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
@@ -64,7 +64,7 @@ export default function BulkBuyers() {
         </motion.div>
 
         <motion.ul
-          className="flex flex-col sm:flex-row justify-center gap-4 mb-10"
+          className="mx-auto mb-8 grid max-w-5xl gap-3 md:grid-cols-3 md:gap-4"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -74,7 +74,7 @@ export default function BulkBuyers() {
             <motion.li
               key={text}
               variants={cardItem}
-              className="flex items-center gap-3 bg-white/10 hover:bg-white/15 border border-white/10 hover:border-white/20 rounded-xl px-5 py-4 text-sm text-white/90 max-w-xs transition-all duration-200 cursor-default"
+              className="flex items-center gap-3 bg-white/10 hover:bg-white/15 border border-white/10 hover:border-white/20 rounded-xl px-5 py-4 text-sm text-white/90 transition-all duration-200 cursor-default"
             >
               <Icon className="w-5 h-5 text-brand-orange shrink-0" aria-hidden="true" />
               {text}
@@ -83,7 +83,7 @@ export default function BulkBuyers() {
         </motion.ul>
 
         <motion.div
-          className="flex flex-wrap gap-4 justify-center"
+          className="mx-auto grid max-w-sm gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center"
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
@@ -91,14 +91,14 @@ export default function BulkBuyers() {
         >
           <a
             href="mailto:a1liquidationbargain@gmail.com?subject=Bulk%20Pricing%20Inquiry" aria-label="Request bulk pricing via email"
-            className={cn(buttonVariants({ className: "bg-brand-orange hover:bg-brand-orange-dark text-brand-dark font-bold h-12 px-8 text-base gap-2 rounded shadow-none transition-all duration-200" }))}
+            className={cn(buttonVariants({ className: "bg-brand-orange hover:bg-brand-orange-dark text-brand-dark font-bold min-h-12 px-4 sm:px-8 text-base gap-2 rounded shadow-none transition-all duration-200" }))}
           >
             <Mail className="w-4 h-4" aria-hidden="true" />
             Request Bulk Pricing
           </a>
           <a
             href="tel:+13343549888" aria-label="Call to discuss bulk orders"
-            className={cn(buttonVariants({ variant: "ghost", className: "border-2 border-white/30 bg-transparent text-white hover:bg-white hover:text-brand-dark h-12 px-8 text-base gap-2 font-bold rounded transition-all duration-200" }))}
+            className={cn(buttonVariants({ variant: "ghost", className: "border-2 border-white/30 bg-transparent text-white hover:bg-white hover:text-brand-dark min-h-12 px-4 sm:px-8 text-base gap-2 font-bold rounded transition-all duration-200" }))}
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
             Call +1 (334) 354-9888

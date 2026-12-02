@@ -35,7 +35,7 @@ export default function Newsletter() {
       {/* Background glow */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] rounded-full bg-brand-orange/5 blur-3xl pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-full max-w-[600px] rounded-full bg-brand-orange/5 blur-3xl pointer-events-none"
       />
 
       <div className="max-w-xl mx-auto px-4 sm:px-6 text-center relative">
@@ -103,7 +103,7 @@ export default function Newsletter() {
                     placeholder="Enter your email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="flex-1 h-12 text-base bg-white/10 border-white/20 text-white placeholder:text-white/40 focus-visible:border-brand-orange focus-visible:ring-brand-orange/30"
+                    className="h-12 min-w-0 flex-1 text-base bg-white/10 border-white/20 text-white placeholder:text-white/40 focus-visible:border-brand-orange focus-visible:ring-brand-orange/30"
                     aria-label="Email address"
                     aria-describedby={errorMsg ? "newsletter-error" : undefined}
                     aria-invalid={!!errorMsg}

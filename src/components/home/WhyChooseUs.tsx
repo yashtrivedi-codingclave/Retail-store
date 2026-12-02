@@ -10,7 +10,7 @@ import {
   Headphones,
   RefreshCw,
 } from "lucide-react";
-import { slideLeft, slideRight, staggerContainer, listItem, fadeUp, viewport } from "@/lib/motion";
+import { staggerContainer, listItem, fadeUp, viewport } from "@/lib/motion";
 
 const benefits = [
   {
@@ -72,7 +72,7 @@ export default function WhyChooseUs() {
           {/* Image side */}
           <motion.div
             className="relative order-2 lg:order-1"
-            variants={slideLeft}
+            variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={viewport}
@@ -111,7 +111,7 @@ export default function WhyChooseUs() {
           {/* Copy side */}
           <motion.div
             className="order-1 lg:order-2"
-            variants={slideRight}
+            variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={viewport}

@@ -5,15 +5,15 @@ import { DotPattern } from "@/components/ui/dot-pattern";
 export default function Hero() {
   return (
     <section className="bg-brand-dark text-white" aria-labelledby="hero-heading">
-      <div className="mx-auto grid max-w-7xl lg:grid-cols-[0.94fr_1.06fr]">
+      <div className="mx-auto grid max-w-7xl lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)]">
         <div className="relative isolate flex flex-col justify-center overflow-hidden px-5 py-12 sm:px-10 lg:py-20">
           <DotPattern />
           <div className="mb-6 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-brand-orange">
             <MapPin size={15} aria-hidden="true" />
             Alabama appliance outlet
           </div>
-          <h1 id="hero-heading" className="font-heading text-[clamp(3.35rem,7vw,6.2rem)] font-black leading-[0.9] tracking-[-0.07em]">
-            Big brands.<br />
+          <h1 id="hero-heading" className="font-heading text-[clamp(2.65rem,13vw,4rem)] lg:text-[clamp(3.75rem,7vw,6.2rem)] font-black leading-[0.9] tracking-[-0.07em]">
+            Big brands.{" "}<br />
             <span className="text-brand-orange">Small prices.</span>
           </h1>
           <p className="mt-6 max-w-sm text-base leading-7 text-stone-300">

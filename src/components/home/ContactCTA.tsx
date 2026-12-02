@@ -70,7 +70,7 @@ export default function ContactCTA() {
         </motion.div>
 
         <motion.div
-          className="grid sm:grid-cols-3 gap-5"
+          className="grid gap-5 md:grid-cols-3"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -92,7 +92,7 @@ export default function ContactCTA() {
                   <h3 className="font-heading font-bold text-brand-dark text-lg mb-1">
                     {title}
                   </h3>
-                  <p className="text-sm font-medium text-brand-text break-all mb-1">
+                  <p className="text-sm font-medium text-brand-text mb-1 [overflow-wrap:anywhere]">
                     {value}
                   </p>
                   <p className="text-xs text-brand-muted">{description}</p>

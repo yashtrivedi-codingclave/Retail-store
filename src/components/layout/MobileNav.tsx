@@ -13,10 +13,10 @@ const navLinks = [
   { label: "Microwaves & Ovens", href: "/categories/microwaves-ovens" },
   { label: "Kitchen Appliances", href: "/categories/kitchen-appliances" },
   { label: "Vacuums & Floor Care", href: "/categories/vacuums-floor-care" },
-  { label: "Bulk / Pallet Deals", href: "#bulk-buyers" },
+  { label: "Bulk / Pallet Deals", href: "/#bulk-buyers" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
-  { label: "FAQ", href: "#faq" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 interface MobileNavProps {
@@ -31,14 +31,14 @@ export default function MobileNav({ open, onClose }: MobileNavProps) {
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-50 bg-black/60"
+        className="fixed inset-0 z-60 bg-black/60"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Drawer */}
       <div
-        className="fixed inset-y-0 left-0 z-50 w-80 bg-brand-dark flex flex-col"
+        className="fixed inset-y-0 left-0 z-60 flex w-[calc(100%-1rem)] max-w-80 flex-col overflow-y-auto bg-brand-dark"
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
@@ -63,7 +63,7 @@ export default function MobileNav({ open, onClose }: MobileNavProps) {
         </div>
 
         {/* Nav links */}
-        <nav className="flex-1 overflow-y-auto py-2" aria-label="Mobile navigation">
+        <nav className="min-h-20 flex-1 overflow-y-auto overscroll-contain py-2" aria-label="Mobile navigation">
           <ul>
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -81,7 +81,7 @@ export default function MobileNav({ open, onClose }: MobileNavProps) {
         </nav>
 
         {/* Footer CTAs */}
-        <div className="border-t border-white/10 p-4 flex flex-col gap-3">
+        <div className="flex shrink-0 flex-col gap-3 border-t border-white/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <a
             href="tel:+13343549888"
             className={cn(buttonVariants({ className: "bg-brand-orange hover:bg-brand-orange-dark text-brand-dark w-full h-11 font-bold rounded" }))}

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
@@ -56,7 +56,6 @@ export default function Testimonials() {
         </motion.div>
 
         <motion.div
-          className="relative px-10"
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
@@ -72,7 +71,7 @@ export default function Testimonials() {
                   key={t.name}
                   className="basis-full sm:basis-1/2 lg:basis-1/3"
                 >
-                  <article className="bg-white rounded p-6 border border-brand-border hover:border-brand-orange/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 h-full flex flex-col gap-4">
+                  <article className="bg-white rounded p-4 sm:p-6 border border-brand-border hover:border-brand-orange/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 h-full flex flex-col gap-4">
                     <StarRating rating={t.rating} />
                     <blockquote className="text-brand-text text-sm leading-relaxed flex-1 italic">
                       &ldquo;{t.quote}&rdquo;
@@ -94,8 +93,10 @@ export default function Testimonials() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious aria-label="Previous testimonial" />
-            <CarouselNext aria-label="Next testimonial" />
+            <div className="mt-4 flex justify-center gap-3">
+              <CarouselPrevious aria-label="Previous testimonial" className="static size-11" />
+              <CarouselNext aria-label="Next testimonial" className="static size-11" />
+            </div>
           </Carousel>
         </motion.div>
       </div>
