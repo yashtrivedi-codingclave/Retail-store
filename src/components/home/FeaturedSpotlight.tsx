@@ -16,10 +16,11 @@ export default function FeaturedSpotlight() {
           <Image src={product.image} alt="Illustration of a stainless steel French-door refrigerator" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-contain" />
         </div>
         <div className="p-5 sm:p-9">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-brand-muted">Featured deal · {product.brand}</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-brand-muted">Featured demo deal · {product.brand}</p>
           <h2 id="featured-heading" className="font-heading text-3xl leading-tight font-black tracking-tight sm:text-4xl">{product.title}</h2>
           <p className="mt-3 font-heading text-5xl leading-none font-black tracking-tight">{formatPrice(product.salePrice)}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+            <span className="sr-only">Sample price and savings</span>
             <del className="text-brand-muted">{formatPrice(product.retailPrice)} retail</del>
             <span className="bg-brand-orange px-2 py-1 font-bold">Save {savingsPercent(product.retailPrice, product.salePrice)}%</span>
             <span className="border border-brand-border px-2 py-1">{conditions[product.condition].label}</span>

@@ -89,6 +89,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-full flex flex-col bg-brand-bg text-brand-text">
         <TopBar />
+        <p className="border-b border-brand-border bg-brand-orange-light px-4 py-2 text-center text-xs text-brand-dark">
+          <strong>Storefront demo</strong> · Product images, pricing, and availability are examples.
+        </p>
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

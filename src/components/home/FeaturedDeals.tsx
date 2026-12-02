@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, AlertCircle, SlidersHorizontal } from "lucide-react";
+import { ArrowUpRight, SlidersHorizontal } from "lucide-react";
 import { cn } from "cn";
 import { categories, featuredProducts } from "@/data/homepage";
 import { formatPrice, savingsPercent } from "@/lib/utils";
@@ -86,7 +86,7 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
               </Heading>
             </div>
             <p className="mt-2 text-brand-muted">
-              {isCatalog ? "Browse featured inventory" : "Fresh inventory, updated weekly"}
+              {isCatalog ? "Browse sample listings" : "Sample products and pricing"}
             </p>
           </div>
           {!isCatalog && (
@@ -180,7 +180,7 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
             {filtered.map((product, i) => {
               const saving = savingsPercent(product.retailPrice, product.salePrice);
               const cond = conditions[product.condition];
-              const lowStock = product.stock <= 3;
+
 
               return (
                 <motion.li
@@ -219,12 +219,6 @@ export default function FeaturedDeals({ products = featuredProducts, title = "Ho
                           <span className="bg-brand-orange px-2 py-1 font-bold">Save {saving}%</span>
                         </div>
                         <p className="mt-2 text-sm font-semibold">{cond.label}</p>
-                        {lowStock && (
-                          <p className="text-xs text-red-600 font-medium flex items-center gap-1 mt-1">
-                            <AlertCircle className="w-3 h-3" aria-hidden="true" />
-                            Only {product.stock} left!
-                          </p>
-                        )}
                       </div>
 
                       <Link href={`/shop/${product.slug}`} className="inline-flex min-h-11 items-center justify-center gap-2 bg-brand-dark px-3 text-sm font-bold text-white transition-colors hover:bg-brand-dark-light">

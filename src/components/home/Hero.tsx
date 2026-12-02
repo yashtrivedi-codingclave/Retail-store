@@ -17,7 +17,7 @@ export default function Hero() {
             <span className="text-brand-orange">Small prices.</span>
           </h1>
           <p data-hero-enter="description" className="mt-6 max-w-sm text-base leading-7 text-stone-300">
-            Open-box, overstock, and tested appliances. Find your next upgrade and save up to 70% off retail.
+            Open-box, overstock, and tested appliances. Explore a sample appliance catalog and see how shoppers compare deals.
           </p>
           <div data-hero-enter="actions" className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a href="#featured-deal" className="group inline-flex min-h-12 items-center gap-3 bg-brand-orange px-5 font-extrabold text-brand-dark transition-colors hover:bg-brand-orange-light focus-visible:outline-2 focus-visible:outline-offset-4">
@@ -39,8 +39,8 @@ export default function Hero() {
           />
           <div aria-hidden="true" className="absolute inset-0 bg-linear-to-tr from-black/30 to-transparent" />
           <figcaption className="hero-price-tag absolute right-5 bottom-5 -rotate-4 bg-brand-orange px-5 py-3 text-brand-dark shadow-lg sm:right-8 sm:bottom-8">
-            <span className="block text-xs font-black uppercase tracking-[0.16em]">Save up to</span>
-            <strong className="block font-heading text-6xl leading-none font-black tracking-tighter sm:text-7xl">70%</strong>
+            <span className="block text-xs font-black uppercase tracking-[0.16em]">Example savings</span>
+            <strong className="block font-heading text-6xl leading-none font-black tracking-tighter sm:text-7xl">50%</strong>
             <span className="block text-right text-xs font-black uppercase tracking-[0.16em]">Off retail</span>
           </figcaption>
         </figure>
