@@ -4,6 +4,10 @@ import FeaturedDeals from "@/components/home/FeaturedDeals";
 import Categories from "@/components/home/Categories";
 import { categories, featuredProducts } from "@/data/homepage";
 
+export function generateStaticParams() {
+  return categories.map((cat) => ({ slug: cat.slug }));
+}
+
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const category = categories.find((item) => item.slug === slug);

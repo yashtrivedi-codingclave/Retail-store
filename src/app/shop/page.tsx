@@ -2,6 +2,8 @@ import FeaturedDeals from "@/components/home/FeaturedDeals";
 import Categories from "@/components/home/Categories";
 import { featuredProducts } from "@/data/homepage";
 
+export const dynamic = "force-dynamic";
+
 export default async function ShopPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const { q } = await searchParams;
   const query = (typeof q === "string" ? q : q?.[0] ?? "").trim();

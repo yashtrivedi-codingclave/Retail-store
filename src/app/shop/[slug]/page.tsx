@@ -5,6 +5,10 @@ import { ArrowLeft, Phone } from "lucide-react";
 import { featuredProducts } from "@/data/homepage";
 import { formatPrice, savingsPercent } from "@/lib/utils";
 
+export function generateStaticParams() {
+  return featuredProducts.map((p) => ({ slug: p.slug }));
+}
+
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const product = featuredProducts.find((item) => item.slug === slug);
