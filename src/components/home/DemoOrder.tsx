@@ -9,7 +9,8 @@ export default function DemoOrder({ price }: { price: string }) {
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-brand-border bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:border-0 sm:p-0">
-        <button type="button" onClick={() => dialog.current?.showModal()} className="flex min-h-12 w-full items-center justify-center gap-2 bg-brand-orange px-5 font-bold text-brand-dark transition-colors hover:bg-brand-orange-dark sm:w-auto">
+        <p id="demo-order-next" className="mb-2 text-center text-xs text-brand-muted sm:text-left">See what happens next. No call will be placed.</p>
+        <button type="button" aria-describedby="demo-order-next" onClick={() => dialog.current?.showModal()} className="flex min-h-12 w-full items-center justify-center gap-2 bg-brand-orange px-5 font-bold text-brand-dark transition-colors hover:bg-brand-orange-dark sm:w-auto">
           <Phone size={16} aria-hidden="true" /> Preview call to order · {price}
         </button>
       </div>

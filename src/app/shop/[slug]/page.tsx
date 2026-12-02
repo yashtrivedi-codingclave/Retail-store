@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, MapPin, Truck } from "lucide-react";
+import { ArrowLeft, MapPin, Package, Truck } from "lucide-react";
 import DemoOrder from "@/components/home/DemoOrder";
 import ProductGallery from "@/components/home/ProductGallery";
 import { conditions } from "@/data/conditions";
@@ -19,7 +19,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const condition = conditions[product.condition];
 
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-6 pb-24 sm:px-10 sm:py-10">
+    <section className="mx-auto max-w-7xl px-5 pt-6 pb-28 sm:px-10 sm:py-10">
       <Link href="/shop" className="mb-5 inline-flex min-h-11 items-center gap-2 font-bold hover:underline">
         <ArrowLeft size={16} aria-hidden="true" /> All deals
       </Link>
@@ -37,21 +37,27 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
           <div className="mb-5 border border-brand-border bg-brand-surface p-4">
+            <h2 className="mb-3 font-heading text-lg font-bold">Pickup, delivery &amp; availability</h2>
+            <dl className="divide-y divide-brand-border text-sm">
+              <div className="grid gap-1 pb-2 sm:grid-cols-[8rem_1fr]">
+                <dt className="flex items-center gap-2 font-bold"><MapPin size={16} aria-hidden="true" /> Pickup</dt>
+                <dd className="text-brand-muted">Address and pickup hours to be confirmed.</dd>
+              </div>
+              <div className="grid gap-1 py-2 sm:grid-cols-[8rem_1fr]">
+                <dt className="flex items-center gap-2 font-bold"><Truck size={16} aria-hidden="true" /> Delivery</dt>
+                <dd className="text-brand-muted">Service area, fees, and timing to be confirmed.</dd>
+              </div>
+              <div className="grid gap-1 pt-2 sm:grid-cols-[8rem_1fr]">
+                <dt className="flex items-center gap-2 font-bold"><Package size={16} aria-hidden="true" /> Availability</dt>
+                <dd className="text-brand-muted">Sample listing. Stock to be confirmed by the store.</dd>
+              </div>
+            </dl>
+          </div>
+          <DemoOrder price={formatPrice(product.salePrice)} />
+          <div className="mt-5 border-t border-brand-border pt-4">
             <h2 className="font-heading text-lg font-bold">{condition.label}</h2>
             <p className="mt-1 text-sm text-brand-muted">{condition.note}</p>
-            <p className="mt-3 text-sm font-semibold">Availability to be confirmed by the store.</p>
           </div>
-          <dl className="mb-6 grid gap-3 text-sm">
-            <div>
-              <dt className="flex items-center gap-2 font-bold"><MapPin size={16} aria-hidden="true" /> Local pickup</dt>
-              <dd className="mt-1 text-brand-muted">Pickup location and hours can be confirmed with the store.</dd>
-            </div>
-            <div>
-              <dt className="flex items-center gap-2 font-bold"><Truck size={16} aria-hidden="true" /> Local delivery</dt>
-              <dd className="mt-1 text-brand-muted">Delivery area, fees, and timing can be confirmed with the store.</dd>
-            </div>
-          </dl>
-          <DemoOrder price={formatPrice(product.salePrice)} />
         </div>
       </div>
     </section>
