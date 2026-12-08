@@ -1,94 +1,32 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist } from "next/font/google";
 import "./globals.css";
-import TopBar from "@/components/layout/TopBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { store } from "@/data/store";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geist = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], display: "swap" });
+const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title:
-    "A1 Liquidation Bargain | Discount Home Appliances in Alabama – Ascent Groups LLC",
-  description:
-    "Save up to 70% on brand-name refrigerators, washers, dryers, microwaves & more. Overstock, open-box & tested customer-return appliances in Alabama.",
-  keywords: [
-    "discount appliances Alabama",
-    "liquidation appliances",
-    "open box appliances",
-    "scratch and dent appliances",
-    "appliance outlet Montgomery AL",
-    "cheap refrigerators Alabama",
-    "used washer dryer Alabama",
-    "Ascent Groups LLC",
-  ],
-  openGraph: {
-    title:
-      "A1 Liquidation Bargain | Discount Home Appliances in Alabama",
-    description:
-      "Save up to 70% on brand-name refrigerators, washers, dryers & more. Alabama's #1 appliance liquidator.",
-    type: "website",
-    locale: "en_US",
-    siteName: "A1 Liquidation Bargain",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "A1 Liquidation Bargain | Discount Home Appliances in Alabama",
-    description:
-      "Save up to 70% on brand-name refrigerators, washers, dryers & more.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  title: { default: `${store.name} | Montgomery, AL`, template: `%s | ${store.name}` },
+  description: "Browse home storage, kitchen essentials, furniture, and more at A1 Liquidation & Bargain Outlet in Montgomery, Alabama. Ask about pallet sales and plan your visit.",
+  icons: { icon: "/a1-icon.svg" },
 };
 
-const jsonLd = {
+const storeSchema = {
   "@context": "https://schema.org",
   "@type": "Store",
-  name: "A1 Liquidation Bargain",
-  alternateName: "Ascent Groups LLC",
-  description:
-    "Discount home appliances — overstock, open-box, and customer-return appliances at liquidation prices in Alabama.",
-  telephone: "+1-334-354-9888",
-  email: "a1liquidationbargain@gmail.com",
-  address: {
-    "@type": "PostalAddress",
-    // TODO: replace with real address once confirmed by client
-    addressRegion: "AL",
-    addressCountry: "US",
-  },
-  openingHoursSpecification: [],
-  priceRange: "$$",
-  currenciesAccepted: "USD",
-  paymentAccepted: "Cash, Credit Card, Debit Card, Zelle, CashApp",
+  name: store.name,
+  telephone: store.phone,
+  address: { "@type": "PostalAddress", streetAddress: store.address, addressLocality: "Montgomery", addressRegion: "AL", postalCode: "36110", addressCountry: "US" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${bricolage.variable} ${geist.variable} h-full antialiased`}
-    >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-brand-bg text-brand-text">
-        <TopBar />
+    <html lang="en" data-scroll-behavior="smooth" className={`${bricolage.variable} ${geist.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-brand-bg text-brand-text">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }} />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
