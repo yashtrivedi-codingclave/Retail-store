@@ -12,10 +12,11 @@ export default function Footer() {
           <a href={store.phoneHref} className="underline-offset-4 hover:underline">{store.phone}</a><br />
           <a href={`mailto:${store.email}`} className="[overflow-wrap:anywhere] underline-offset-4 hover:underline">{store.email}</a>
         </address>
-        <nav aria-label="Footer navigation" className="flex flex-wrap content-start gap-4 text-sm font-bold">
-          <Link href="/shop" className="hover:underline">Shop merchandise</Link>
-          <Link href="/#pallet-sales" className="hover:underline">Pallet inquiries</Link>
-        </nav>
+        <section id="pallet-sales" aria-labelledby="pallet-heading" className="scroll-mt-36 text-sm">
+          <h2 id="pallet-heading" className="font-heading text-lg font-bold">Pallet sales</h2>
+          <p className="my-2 text-white/80">Ask about available pallets, lot contents, pricing and pickup.</p>
+          <a href={`mailto:${store.email}?subject=Pallet%20sales%20inquiry`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Email about pallets</a>
+        </section>
       </div>
       <p className="border-t border-white/20 px-4 py-4 text-center text-sm text-white/80">
         Website by <a href="https://www.codivrasolutions.in/" className="font-semibold text-white underline underline-offset-4">Codivra Solutions</a>

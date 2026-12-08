@@ -15,7 +15,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <section className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
-      <Link href="/shop" className="mb-5 inline-flex min-h-11 items-center gap-2 font-bold hover:underline"><ArrowLeft size={16} aria-hidden="true" /> All merchandise</Link>
+      <Link href="/" className="mb-5 inline-flex min-h-11 items-center gap-2 font-bold hover:underline"><ArrowLeft size={16} aria-hidden="true" /> All merchandise</Link>
       <div className="grid overflow-hidden rounded-lg border border-brand-border md:grid-cols-[1fr_0.65fr]">
         <div className="p-5 sm:p-8">
           <p className="mb-3 text-sm font-semibold text-brand-muted">{[item.brand, department?.label].filter(Boolean).join(" · ")}</p>
@@ -23,7 +23,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className="mt-5 text-4xl font-black text-brand-orange-dark">{price(item.priceCents)}</p>
           <dl className="mt-4 grid gap-3 text-sm">
             <div><dt className="font-bold">Listed condition</dt><dd className="text-brand-muted">{item.condition}</dd></div>
+            {item.subcategory && <div><dt className="font-bold">Product type</dt><dd className="text-brand-muted">{item.subcategory}</dd></div>}
             <div><dt className="font-bold">Item reference</dt><dd className="text-brand-muted">{item.slug.toUpperCase()}</dd></div>
+            {item.upc && <div><dt className="font-bold">UPC</dt><dd className="text-brand-muted">{item.upc}</dd></div>}
           </dl>
           <p className="mt-5 text-sm text-brand-muted">Ask the store to confirm the current price, condition and availability.</p>
         </div>

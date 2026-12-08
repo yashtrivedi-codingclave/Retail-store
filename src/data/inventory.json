@@ -5,7 +5,9 @@
     "brand": "Sunbeam",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1850
+    "priceCents": 1850,
+    "subcategory": "IRON",
+    "upc": "694501135493"
   },
   {
     "slug": "lplu755154",
@@ -13,7 +15,9 @@
     "brand": "Sunbeam",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1275
+    "priceCents": 1275,
+    "subcategory": "STEAM",
+    "upc": "694501128594"
   },
   {
     "slug": "lpks461898",
@@ -21,7 +25,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 850
+    "priceCents": 850,
+    "subcategory": "HAMPERS",
+    "upc": "25947110087"
   },
   {
     "slug": "lpks403892",
@@ -29,7 +35,9 @@
     "brand": "simplehuman",
     "category": "kitchen",
     "condition": "Used · good",
-    "priceCents": 4000
+    "priceCents": 4000,
+    "subcategory": "STEP WASTE 10+G",
+    "upc": "838810017471"
   },
   {
     "slug": "lplb666338",
@@ -37,7 +45,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "FABRIC DRAWERS",
+    "upc": "191908857688"
   },
   {
     "slug": "lplb670449",
@@ -45,7 +55,9 @@
     "brand": "Threshold",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "TH TREND",
+    "upc": "887915464291"
   },
   {
     "slug": "lplw553950",
@@ -53,7 +65,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "HAMPERS",
+    "upc": "191908820903"
   },
   {
     "slug": "lplw308951",
@@ -61,7 +75,9 @@
     "brand": "BLACK+DECKER",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1500
+    "priceCents": 1500,
+    "subcategory": "IRON",
+    "upc": "50875822498"
   },
   {
     "slug": "lplw045344",
@@ -69,7 +85,9 @@
     "brand": "BLACK+DECKER",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "STEAM",
+    "upc": "50875003453"
   },
   {
     "slug": "lplw603933",
@@ -77,7 +95,9 @@
     "brand": "Threshold",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "TH TREND",
+    "upc": "887915382090"
   },
   {
     "slug": "lplu210371",
@@ -85,7 +105,9 @@
     "brand": "SALAV",
     "category": "laundry-cleaning",
     "condition": "Used · good",
-    "priceCents": 5000
+    "priceCents": 5000,
+    "subcategory": "STEAM",
+    "upc": "810074610933"
   },
   {
     "slug": "lplw145695",
@@ -93,7 +115,9 @@
     "brand": "Nori",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 4500
+    "priceCents": 4500,
+    "subcategory": "STEAM",
+    "upc": "850037212477"
   },
   {
     "slug": "lplw064647",
@@ -101,7 +125,9 @@
     "brand": "HiLife",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1450
+    "priceCents": 1450,
+    "subcategory": "STEAM",
+    "upc": "793269580924"
   },
   {
     "slug": "lplf661220",
@@ -109,7 +135,9 @@
     "brand": "Brightroom",
     "category": "personal-care",
     "condition": "Like new",
-    "priceCents": 1000
+    "priceCents": 1000,
+    "subcategory": "COUNTERTOP ORG",
+    "upc": "191908857619"
   },
   {
     "slug": "lple709426",
@@ -117,7 +145,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 400
+    "priceCents": 400,
+    "subcategory": "VALUE",
+    "upc": "727532030236"
   },
   {
     "slug": "lplw054872",
@@ -125,7 +155,9 @@
     "brand": "Brightroom",
     "category": "personal-care",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "COUNTERTOP ORG",
+    "upc": "199268667312"
   },
   {
     "slug": "lplw064799",
@@ -133,7 +165,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "BTC WASTE",
+    "upc": "199268807282"
   },
   {
     "slug": "lplw045402",
@@ -141,7 +175,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Like new",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "199268810510"
   },
   {
     "slug": "lpku467513",
@@ -149,7 +185,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "DARK GLOBAL",
+    "upc": "197543411018"
   },
   {
     "slug": "lpks435726",
@@ -157,7 +195,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "DARK GLOBAL",
+    "upc": "197543411018"
   },
   {
     "slug": "lplb921456",
@@ -165,7 +205,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 3250
+    "priceCents": 3250,
+    "subcategory": "13&quot; CUBE SYSTEMS",
+    "upc": "191908754888"
   },
   {
     "slug": "lplb921566",
@@ -173,7 +215,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 3250
+    "priceCents": 3250,
+    "subcategory": "13&quot; CUBE SYSTEMS",
+    "upc": "191908754918"
   },
   {
     "slug": "lpkx435919",
@@ -181,7 +225,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Used · good",
-    "priceCents": 3250
+    "priceCents": 3250,
+    "subcategory": "STAINLESS STEPCANS",
+    "upc": "198850419865"
   },
   {
     "slug": "lpky349844",
@@ -189,7 +235,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 3250
+    "priceCents": 3250,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "840307043757"
   },
   {
     "slug": "lplp359830",
@@ -197,7 +245,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Used · good",
-    "priceCents": 3250
+    "priceCents": 3250,
+    "subcategory": "STAINLESS STEPCANS",
+    "upc": "198850419865"
   },
   {
     "slug": "lplf691238",
@@ -205,7 +255,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 350
+    "priceCents": 350,
+    "subcategory": "ALL PURPOSE CLEARS",
+    "upc": "810143780703"
   },
   {
     "slug": "lplw603921",
@@ -213,7 +265,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 600
+    "priceCents": 600,
+    "subcategory": "COILED ROPE",
+    "upc": "887915447324"
   },
   {
     "slug": "lpku471246",
@@ -221,7 +275,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 3000
+    "priceCents": 3000,
+    "subcategory": "GARMENT RACKS",
+    "upc": "191908985909"
   },
   {
     "slug": "lplw166613",
@@ -229,7 +285,9 @@
     "brand": "Sunbeam",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1000
+    "priceCents": 1000,
+    "subcategory": "IRON",
+    "upc": "694501128587"
   },
   {
     "slug": "lplb667456",
@@ -237,7 +295,9 @@
     "brand": "HiLife",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1450
+    "priceCents": 1450,
+    "subcategory": "STEAM",
+    "upc": "793269580924"
   },
   {
     "slug": "lple697249",
@@ -245,7 +305,9 @@
     "brand": "West Emory",
     "category": "personal-care",
     "condition": "Like new",
-    "priceCents": 2800
+    "priceCents": 2800,
+    "subcategory": "ENDCAPS",
+    "upc": "811067016480"
   },
   {
     "slug": "lpku467594",
@@ -253,7 +315,9 @@
     "brand": "Sterilite",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2800
+    "priceCents": 2800,
+    "subcategory": "DRAWER CART",
+    "upc": "73149383082"
   },
   {
     "slug": "lplp277740",
@@ -261,7 +325,9 @@
     "brand": "Sterilite",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2800
+    "priceCents": 2800,
+    "subcategory": "DRAWER CART",
+    "upc": "73149383082"
   },
   {
     "slug": "lplu350121",
@@ -269,7 +335,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Used · good",
-    "priceCents": 2750
+    "priceCents": 2750,
+    "subcategory": "STAINLESS STEPCANS",
+    "upc": "191908759210"
   },
   {
     "slug": "lplu350327",
@@ -277,7 +345,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Used · good",
-    "priceCents": 2750
+    "priceCents": 2750,
+    "subcategory": "STAINLESS STEPCANS",
+    "upc": "191908759180"
   },
   {
     "slug": "lplp551292",
@@ -285,7 +355,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Used · good",
-    "priceCents": 2750
+    "priceCents": 2750,
+    "subcategory": "STAINLESS STEPCANS",
+    "upc": "191908759180"
   },
   {
     "slug": "lplu354264",
@@ -293,7 +365,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1350
+    "priceCents": 1350,
+    "subcategory": "DRAWER TOWER",
+    "upc": "73149114914"
   },
   {
     "slug": "lplw179650",
@@ -301,7 +375,9 @@
     "brand": "Vornado",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1350
+    "priceCents": 1350,
+    "subcategory": "STEAM",
+    "upc": "43765022863"
   },
   {
     "slug": "lplp642033",
@@ -309,7 +385,9 @@
     "brand": "Hefty",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1350
+    "priceCents": 1350,
+    "subcategory": "NB LATCH",
+    "upc": "25947717217"
   },
   {
     "slug": "lplp658328",
@@ -317,7 +395,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1300
+    "priceCents": 1300,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "840307043634"
   },
   {
     "slug": "lplw153733",
@@ -325,7 +405,9 @@
     "brand": "Sunbeam",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1275
+    "priceCents": 1275,
+    "subcategory": "STEAM",
+    "upc": "694501128594"
   },
   {
     "slug": "lpla939532",
@@ -333,7 +415,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "BR: WOOD",
+    "upc": "727532031042"
   },
   {
     "slug": "lplb718922",
@@ -341,7 +425,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 250
+    "priceCents": 250,
+    "subcategory": "IN-DRAWER ORG",
+    "upc": "490021500274"
   },
   {
     "slug": "lplw292197",
@@ -349,7 +435,9 @@
     "brand": "Brightroom",
     "category": "apparel",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "JWLRY ACCSRY ORG",
+    "upc": "191908857800"
   },
   {
     "slug": "lplw062909",
@@ -357,7 +445,9 @@
     "brand": "Brightroom",
     "category": "personal-care",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "COSMETIC ORG",
+    "upc": "199268667336"
   },
   {
     "slug": "lplw372033",
@@ -365,7 +455,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "BTC WASTE",
+    "upc": "199268807268"
   },
   {
     "slug": "lplb668015",
@@ -373,7 +465,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "BTC WASTE",
+    "upc": "199268807121"
   },
   {
     "slug": "lple712749",
@@ -381,7 +475,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 250
+    "priceCents": 250,
+    "subcategory": "11&quot; FABRIC BINS",
+    "upc": "199268813054"
   },
   {
     "slug": "lpks403887",
@@ -389,7 +485,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2500
+    "priceCents": 2500,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "198101024237"
   },
   {
     "slug": "lple689716",
@@ -397,7 +495,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 600
+    "priceCents": 600,
+    "subcategory": "COILED ROPE",
+    "upc": "887915447379"
   },
   {
     "slug": "lplp444974",
@@ -405,7 +505,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2400
+    "priceCents": 2400,
+    "subcategory": "CLICK IN PLACE",
+    "upc": "199268811432"
   },
   {
     "slug": "lplp445517",
@@ -413,7 +515,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2400
+    "priceCents": 2400,
+    "subcategory": "CLICK IN PLACE",
+    "upc": "199268811531"
   },
   {
     "slug": "lplu350353",
@@ -421,7 +525,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2250
+    "priceCents": 2250,
+    "subcategory": "CARTS",
+    "upc": "199268810923"
   },
   {
     "slug": "lpkt393888",
@@ -429,7 +535,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2250
+    "priceCents": 2250,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "840307043719"
   },
   {
     "slug": "lplb921329",
@@ -437,7 +545,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "CARTS",
+    "upc": "191908755847"
   },
   {
     "slug": "lplb921709",
@@ -445,7 +555,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "GARMENT RACKS",
+    "upc": "811817025724"
   },
   {
     "slug": "lplu354214",
@@ -453,7 +565,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "UNDER BED STORAGE",
+    "upc": "199268808043"
   },
   {
     "slug": "lplu350141",
@@ -461,7 +575,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "GARAGE SPORTS ORG",
+    "upc": "199268807619"
   },
   {
     "slug": "lplw150388",
@@ -469,7 +585,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Like new",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "CARTS",
+    "upc": "191908755847"
   },
   {
     "slug": "lplw097450",
@@ -477,7 +595,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 1000
+    "priceCents": 1000,
+    "subcategory": "BR: MESH METAL",
+    "upc": "191908949970"
   },
   {
     "slug": "lpkw361894",
@@ -485,7 +605,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "GARMENT RACKS",
+    "upc": "811817025724"
   },
   {
     "slug": "lpky429990",
@@ -493,7 +615,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "840307043689"
   },
   {
     "slug": "lplb663213",
@@ -501,7 +625,9 @@
     "brand": "CleverMade",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "BUNDLES",
+    "upc": "814986029081"
   },
   {
     "slug": "lpla682170",
@@ -509,7 +635,9 @@
     "brand": "Conair",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "STEAM",
+    "upc": "74108515896"
   },
   {
     "slug": "lplw701617",
@@ -517,7 +645,9 @@
     "brand": "Conair",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 2000
+    "priceCents": 2000,
+    "subcategory": "STEAM",
+    "upc": "74108530080"
   },
   {
     "slug": "lplu350818",
@@ -525,7 +655,9 @@
     "brand": "Hefty",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1950
+    "priceCents": 1950,
+    "subcategory": "NB LATCH",
+    "upc": "25947717316"
   },
   {
     "slug": "lplu354112",
@@ -533,7 +665,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "13&quot; CUBE SYSTEMS",
+    "upc": "191908754833"
   },
   {
     "slug": "lpla939661",
@@ -541,7 +675,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "BLK WIRE SHELVING",
+    "upc": "191908755793"
   },
   {
     "slug": "lplu354208",
@@ -549,7 +685,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "SHOE RACKS",
+    "upc": "811817025717"
   },
   {
     "slug": "lpky429982",
@@ -557,7 +695,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "840307043665"
   },
   {
     "slug": "lplp445244",
@@ -565,7 +705,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "199268810510"
   },
   {
     "slug": "lpky496953",
@@ -573,7 +715,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "STANDS AND CARTS",
+    "upc": "199909814471"
   },
   {
     "slug": "lplp643522",
@@ -581,7 +725,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "CARTS",
+    "upc": "191908755892"
   },
   {
     "slug": "lplp551030",
@@ -589,7 +735,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "STAINLESS STEPCANS",
+    "upc": "618842558834"
   },
   {
     "slug": "lplp406526",
@@ -597,7 +745,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1750
+    "priceCents": 1750,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "840307043665"
   },
   {
     "slug": "lplw194258",
@@ -605,7 +755,9 @@
     "brand": "Brightroom",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1700
+    "priceCents": 1700,
+    "subcategory": "WOOD HANGERS",
+    "upc": "191908755625"
   },
   {
     "slug": "lpks461900",
@@ -613,7 +765,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 850
+    "priceCents": 850,
+    "subcategory": "HAMPERS",
+    "upc": "25947110087"
   },
   {
     "slug": "lplp445728",
@@ -621,7 +775,9 @@
     "brand": "Brightroom",
     "category": "laundry-cleaning",
     "condition": "Used · good",
-    "priceCents": 1700
+    "priceCents": 1700,
+    "subcategory": "WOOD HANGERS",
+    "upc": "191908755595"
   },
   {
     "slug": "lplp656071",
@@ -629,7 +785,9 @@
     "brand": "Brightroom",
     "category": "laundry-cleaning",
     "condition": "Used · good",
-    "priceCents": 1700
+    "priceCents": 1700,
+    "subcategory": "IRONING BOARDS",
+    "upc": "850045029708"
   },
   {
     "slug": "lplu350363",
@@ -637,7 +795,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Used · good",
-    "priceCents": 1600
+    "priceCents": 1600,
+    "subcategory": "STAINLESS STEPCANS",
+    "upc": "198850419889"
   },
   {
     "slug": "lplb718970",
@@ -645,7 +805,9 @@
     "brand": "Brightroom",
     "category": "office",
     "condition": "Like new",
-    "priceCents": 400
+    "priceCents": 400,
+    "subcategory": "DRAWER ORG",
+    "upc": "198850416857"
   },
   {
     "slug": "lplp265729",
@@ -653,7 +815,9 @@
     "brand": "Brightroom",
     "category": "kitchen",
     "condition": "Used · good",
-    "priceCents": 1600
+    "priceCents": 1600,
+    "subcategory": "STAINLESS STEPCANS",
+    "upc": "198850419797"
   },
   {
     "slug": "lplw064044",
@@ -661,7 +825,9 @@
     "brand": "simplehuman",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1500
+    "priceCents": 1500,
+    "subcategory": "BAGS",
+    "upc": "838810024134"
   },
   {
     "slug": "lplw283197",
@@ -669,7 +835,9 @@
     "brand": "Brightroom",
     "category": "apparel",
     "condition": "Like new",
-    "priceCents": 1500
+    "priceCents": 1500,
+    "subcategory": "JWLRY ACCSRY ORG",
+    "upc": "191908857725"
   },
   {
     "slug": "lplw329815",
@@ -677,7 +845,9 @@
     "brand": "Brightroom",
     "category": "apparel",
     "condition": "Like new",
-    "priceCents": 1500
+    "priceCents": 1500,
+    "subcategory": "JWLRY ACCSRY ORG",
+    "upc": "191908857725"
   },
   {
     "slug": "lple689720",
@@ -685,7 +855,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 500
+    "priceCents": 500,
+    "subcategory": "IN-DRAWER ORG",
+    "upc": "191908984292"
   },
   {
     "slug": "lplp551237",
@@ -693,7 +865,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1500
+    "priceCents": 1500,
+    "subcategory": "CARTS",
+    "upc": "199268811913"
   },
   {
     "slug": "lplw045319",
@@ -701,7 +875,9 @@
     "brand": "HiLife",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 1500
+    "priceCents": 1500,
+    "subcategory": "STEAM",
+    "upc": "198168635056"
   },
   {
     "slug": "lpkt461889",
@@ -709,7 +885,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1400
+    "priceCents": 1400,
+    "subcategory": "GARAGE WALL ORG",
+    "upc": "198850417052"
   },
   {
     "slug": "lplb921746",
@@ -717,7 +895,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1350
+    "priceCents": 1350,
+    "subcategory": "DRAWER TOWER",
+    "upc": "73149110534"
   },
   {
     "slug": "lpkw361885",
@@ -725,7 +905,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 450
+    "priceCents": 450,
+    "subcategory": "BR LATCH",
+    "upc": "73149517395"
   },
   {
     "slug": "lpkw353924",
@@ -733,7 +915,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1350
+    "priceCents": 1350,
+    "subcategory": "DRAWER TOWER",
+    "upc": "73149593061"
   },
   {
     "slug": "lplp395860",
@@ -741,7 +925,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1350
+    "priceCents": 1350,
+    "subcategory": "DRAWER TOWER",
+    "upc": "73149110534"
   },
   {
     "slug": "lplp550672",
@@ -749,7 +935,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1350
+    "priceCents": 1350,
+    "subcategory": "DRAWER TOWER",
+    "upc": "73149110534"
   },
   {
     "slug": "lplp550409",
@@ -757,7 +945,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1350
+    "priceCents": 1350,
+    "subcategory": "DRAWER TOWER",
+    "upc": "73149110534"
   },
   {
     "slug": "lplw356135",
@@ -765,7 +955,9 @@
     "brand": "Hefty",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 1350
+    "priceCents": 1350,
+    "subcategory": "SPACE BAGS",
+    "upc": "25947705603"
   },
   {
     "slug": "lpks371814",
@@ -773,7 +965,9 @@
     "brand": "Whitmor",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1314
+    "priceCents": 1314,
+    "subcategory": "ONLINE ONLY",
+    "upc": "38861750123"
   },
   {
     "slug": "lplu354441",
@@ -781,7 +975,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1300
+    "priceCents": 1300,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "840307043627"
   },
   {
     "slug": "lpkt463757",
@@ -789,7 +985,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1300
+    "priceCents": 1300,
+    "subcategory": "HAMPERS",
+    "upc": "85239616529"
   },
   {
     "slug": "lpkt441969",
@@ -797,7 +995,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1300
+    "priceCents": 1300,
+    "subcategory": "11&quot; CUBE SYSTEMS",
+    "upc": "840307043627"
   },
   {
     "slug": "lplw382120",
@@ -805,7 +1005,9 @@
     "brand": "Brightroom",
     "category": "personal-care",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "COUNTERTOP ORG",
+    "upc": "191908857565"
   },
   {
     "slug": "lplw158134",
@@ -813,7 +1015,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "BR METAL CRATES",
+    "upc": "198850416918"
   },
   {
     "slug": "lplw088328",
@@ -821,7 +1025,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "CLICK IN PLACE",
+    "upc": "198850405417"
   },
   {
     "slug": "lplw236472",
@@ -829,7 +1035,9 @@
     "brand": "Brightroom",
     "category": "personal-care",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "COSMETIC ORG",
+    "upc": "199268667336"
   },
   {
     "slug": "lplf664043",
@@ -837,7 +1045,9 @@
     "brand": "Threshold",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "TH TREND WOVEN",
+    "upc": "727532031530"
   },
   {
     "slug": "lplw292115",
@@ -845,7 +1055,9 @@
     "brand": "Brightroom",
     "category": "apparel",
     "condition": "Like new",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "JWLRY ACCSRY ORG",
+    "upc": "199268807565"
   },
   {
     "slug": "lpky496536",
@@ -853,7 +1065,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "WHT WASH NAT WOVEN",
+    "upc": "197543411544"
   },
   {
     "slug": "lplp395504",
@@ -861,7 +1075,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "BR: WOOD",
+    "upc": "727532031042"
   },
   {
     "slug": "lplp445727",
@@ -869,7 +1085,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "OUTDOOR/YARD",
+    "upc": "762016502762"
   },
   {
     "slug": "lplp406513",
@@ -877,7 +1095,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1250
+    "priceCents": 1250,
+    "subcategory": "DARK GLOBAL",
+    "upc": "191908946825"
   },
   {
     "slug": "lplf681679",
@@ -885,7 +1105,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 400
+    "priceCents": 400,
+    "subcategory": "VALUE",
+    "upc": "727532030212"
   },
   {
     "slug": "lplw168388",
@@ -893,7 +1115,9 @@
     "brand": "Brightroom",
     "category": "personal-care",
     "condition": "Like new",
-    "priceCents": 1000
+    "priceCents": 1000,
+    "subcategory": "COUNTERTOP ORG",
+    "upc": "191908857619"
   },
   {
     "slug": "lpkx441547",
@@ -901,7 +1125,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 1000
+    "priceCents": 1000,
+    "subcategory": "DRAWER CART",
+    "upc": "73149110664"
   },
   {
     "slug": "lpks371956",
@@ -909,7 +1135,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Used · good",
-    "priceCents": 1000
+    "priceCents": 1000,
+    "subcategory": "BR LATCH",
+    "upc": "73149520395"
   },
   {
     "slug": "lplp406530",
@@ -917,7 +1145,9 @@
     "brand": "Hefty",
     "category": "kitchen",
     "condition": "Used · good",
-    "priceCents": 1000
+    "priceCents": 1000,
+    "subcategory": "STEP WASTE 10+G",
+    "upc": "25947225804"
   },
   {
     "slug": "lpld664672",
@@ -925,7 +1155,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Like new",
-    "priceCents": 950
+    "priceCents": 950,
+    "subcategory": "HANGING CLOSET",
+    "upc": "191908754642"
   },
   {
     "slug": "lplf681671",
@@ -933,7 +1165,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 300
+    "priceCents": 300,
+    "subcategory": "VALUE",
+    "upc": "198101010865"
   },
   {
     "slug": "lpkx441546",
@@ -941,7 +1175,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 800
+    "priceCents": 800,
+    "subcategory": "DRAWER CART",
+    "upc": "73149110640"
   },
   {
     "slug": "lplp659109",
@@ -949,7 +1185,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 800
+    "priceCents": 800,
+    "subcategory": "ALL PURPOSE CLEARS",
+    "upc": "191908964119"
   },
   {
     "slug": "lple689812",
@@ -957,7 +1195,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Like new",
-    "priceCents": 650
+    "priceCents": 650,
+    "subcategory": "ALL PURPOSE CLEARS",
+    "upc": "199268667480"
   },
   {
     "slug": "lplp406549",
@@ -965,7 +1205,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 650
+    "priceCents": 650,
+    "subcategory": "ALL PURPOSE CLEARS",
+    "upc": "199268667480"
   },
   {
     "slug": "lpld670497",
@@ -973,7 +1215,9 @@
     "brand": "Whitmor",
     "category": "laundry-cleaning",
     "condition": "Like new",
-    "priceCents": 630
+    "priceCents": 630,
+    "subcategory": "ONLINE ONLY",
+    "upc": "38861669715"
   },
   {
     "slug": "lplw186267",
@@ -981,7 +1225,9 @@
     "brand": "Brightroom",
     "category": "office",
     "condition": "Like new",
-    "priceCents": 500
+    "priceCents": 500,
+    "subcategory": "BIN LABELS",
+    "upc": "887915350129"
   },
   {
     "slug": "lplw378170",
@@ -989,7 +1235,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Like new",
-    "priceCents": 500
+    "priceCents": 500,
+    "subcategory": "SORTER",
+    "upc": "191908990361"
   },
   {
     "slug": "lplf687882",
@@ -997,7 +1245,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 250
+    "priceCents": 250,
+    "subcategory": "11&quot; FABRIC BINS",
+    "upc": "198850406193"
   },
   {
     "slug": "lplw179823",
@@ -1005,7 +1255,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 500
+    "priceCents": 500,
+    "subcategory": "VALUE",
+    "upc": "199268667350"
   },
   {
     "slug": "lplf687881",
@@ -1013,7 +1265,9 @@
     "brand": "Joseph Joseph",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 500
+    "priceCents": 500,
+    "subcategory": "STORAGE BINS",
+    "upc": "5028420007084"
   },
   {
     "slug": "lplu779190",
@@ -1021,7 +1275,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 450
+    "priceCents": 450,
+    "subcategory": "KIDS SOLUTIONS",
+    "upc": "198850417090"
   },
   {
     "slug": "lplw049637",
@@ -1029,7 +1285,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Like new",
-    "priceCents": 450
+    "priceCents": 450,
+    "subcategory": "HANGING CLOSET",
+    "upc": "199268806735"
   },
   {
     "slug": "lpla699102",
@@ -1037,7 +1295,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 450
+    "priceCents": 450,
+    "subcategory": "FABRIC DRAWERS",
+    "upc": "199268808142"
   },
   {
     "slug": "lplf681675",
@@ -1045,7 +1305,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 400
+    "priceCents": 400,
+    "subcategory": "VALUE",
+    "upc": "727532030236"
   },
   {
     "slug": "lplf681682",
@@ -1053,7 +1315,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 400
+    "priceCents": 400,
+    "subcategory": "VALUE",
+    "upc": "727532030212"
   },
   {
     "slug": "lplb666399",
@@ -1061,7 +1325,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 400
+    "priceCents": 400,
+    "subcategory": "VALUE",
+    "upc": "887915444316"
   },
   {
     "slug": "lplf691730",
@@ -1069,7 +1335,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Like new",
-    "priceCents": 400
+    "priceCents": 400,
+    "subcategory": "ALL PURPOSE CLEARS",
+    "upc": "199268667503"
   },
   {
     "slug": "lplp406550",
@@ -1077,7 +1345,9 @@
     "brand": "Brightroom",
     "category": "furniture",
     "condition": "Used · good",
-    "priceCents": 400
+    "priceCents": 400,
+    "subcategory": "ALL PURPOSE CLEARS",
+    "upc": "199268667497"
   },
   {
     "slug": "lplf681674",
@@ -1085,7 +1355,9 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 300
+    "priceCents": 300,
+    "subcategory": "VALUE",
+    "upc": "198101010865"
   },
   {
     "slug": "lpld678919",
@@ -1093,6 +1365,8 @@
     "brand": "Brightroom",
     "category": "home-storage",
     "condition": "Like new",
-    "priceCents": 300
+    "priceCents": 300,
+    "subcategory": "STORAGE BAGS",
+    "upc": "198420128371"
   }
 ]

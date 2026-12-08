@@ -11,7 +11,7 @@ export default function Header() {
           <StoreLogo />
         </Link>
         <nav aria-label="Main navigation" className="flex w-full items-center justify-center gap-x-4 border-t border-brand-border py-1 text-sm font-semibold sm:w-auto sm:gap-x-6 sm:border-t-0">
-          <Link href="/shop" className="inline-flex min-h-11 items-center hover:text-brand-orange-dark">Shop</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-brand-orange-dark">Shop</Link>
           <Link href="/#pallet-sales" className="inline-flex min-h-11 items-center hover:text-brand-orange-dark">Pallet sales</Link>
           <a href={store.directions} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm bg-brand-dark px-3 font-bold text-white hover:bg-brand-dark-light"><MapPin size={15} aria-hidden="true" /> Visit store <ArrowUpRight size={13} aria-hidden="true" /></a>
         </nav>

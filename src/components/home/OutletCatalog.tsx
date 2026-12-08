@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, SlidersHorizontal } from "lucide-react";
-import { departments, price, type OutletProduct } from "@/data/store";
+import { ArrowUpRight, MapPin, Search, SlidersHorizontal } from "lucide-react";
+import { departments, price, store, type OutletProduct } from "@/data/store";
 
 const pageSize = 24;
 
@@ -20,20 +20,41 @@ export default function OutletCatalog({ items, title, initialQuery = "" }: { ite
     (!department || item.category === department) &&
     (!condition || item.condition === condition) &&
     (!priceLimit || item.priceCents <= Number(priceLimit)) &&
-    terms.every((term) => `${item.title} ${item.brand}`.toLowerCase().includes(term))
+    terms.every((term) => `${item.title} ${item.brand} ${item.subcategory} ${item.slug} ${item.upc}`.toLowerCase().includes(term))
   );
   if (order === "low") matches.sort((a, b) => a.priceCents - b.priceCents);
   if (order === "high") matches.sort((a, b) => b.priceCents - a.priceCents);
 
+  const hasFilters = Boolean(query || department || condition || priceLimit || order);
+
+  function clearFilters() {
+    setQuery("");
+    setDepartment("");
+    setCondition("");
+    setPriceLimit("");
+    setOrder("");
+    setLimit(pageSize);
+  }
+
   return (
-    <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
-      <h1 className="font-heading text-4xl font-black tracking-tight sm:text-6xl">{title}</h1>
-      <p className="mt-3 text-brand-muted">Shop in Montgomery. Contact us to confirm current price and availability.</p>
-      <div className="my-6 rounded-lg border border-brand-border bg-brand-surface p-4">
+    <section className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-9">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-brand-border pb-4">
+        <div>
+          <h1 className="font-heading text-3xl font-black tracking-tight sm:text-5xl">{title}</h1>
+          <p className="mt-2 text-sm text-brand-muted">Contact the store to confirm current price and availability.</p>
+        </div>
+        <a href={store.directions} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-orange-dark hover:underline">
+          <MapPin size={16} aria-hidden="true" /> Shop in Montgomery
+        </a>
+      </div>
+      <div className="my-4 rounded-md border border-brand-border bg-brand-surface p-3 sm:p-4">
         <div className="flex flex-wrap items-end gap-3">
           <label className="grid min-w-0 flex-1 gap-1 text-sm font-semibold">
             Search merchandise
-            <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(pageSize); }} placeholder="Try baskets or Brightroom" className="min-h-11 w-full border border-brand-border bg-white px-3" />
+            <span className="relative">
+              <Search size={17} aria-hidden="true" className="pointer-events-none absolute top-3.5 left-3 text-brand-muted" />
+              <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(pageSize); }} placeholder="Product, brand or item reference" className="min-h-11 w-full rounded-sm border border-brand-border bg-white pr-3 pl-9" />
+            </span>
           </label>
           <button type="button" className="inline-flex min-h-11 items-center gap-2 border border-brand-border bg-white px-3 font-semibold md:hidden" aria-expanded={filtersOpen} aria-controls="outlet-filters" onClick={() => setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={16} aria-hidden="true" /> Filters</button>
         </div>
@@ -62,15 +83,23 @@ export default function OutletCatalog({ items, title, initialQuery = "" }: { ite
           </label>
         </div>
       </div>
-      <p role="status" className="mb-4 text-sm text-brand-muted">{matches.length} {matches.length === 1 ? "result" : "results"}</p>
+      <div className="mb-2 flex min-h-10 flex-wrap items-center justify-between gap-x-4">
+        <p role="status" className="text-sm font-medium text-brand-muted">{matches.length} {matches.length === 1 ? "product" : "products"}</p>
+        {hasFilters && <button type="button" onClick={clearFilters} className="min-h-11 text-sm font-semibold text-brand-orange-dark underline underline-offset-4">Clear filters</button>}
+      </div>
       {matches.length === 0 && <p className="py-4">No merchandise matches your search. Try a different keyword or filter.</p>}
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {matches.slice(0, limit).map((item) => (
           <li key={item.slug} className="flex flex-col rounded-md border border-brand-border bg-white p-5 transition-colors hover:border-brand-dark">
-            <p className="text-xs font-semibold text-brand-muted">{[item.brand, item.condition].filter(Boolean).join(" · ")}</p>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+              {item.brand && <span className="text-brand-muted">{item.brand}</span>}
+              <span className="rounded-sm bg-brand-surface px-2 py-1">{item.condition}</span>
+            </div>
             <h2 className="my-2 flex-1 font-heading text-lg leading-snug font-bold">{item.title}</h2>
-            <p className="text-2xl font-black text-brand-orange-dark">{price(item.priceCents)}</p>
-            <Link href={`/shop/${item.slug}`} aria-label={`View details for ${item.title}`} className="mt-3 inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold text-brand-orange-dark hover:underline">View details <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 border-t border-brand-border pt-2">
+              <p className="font-heading text-2xl font-black text-brand-orange-dark">{price(item.priceCents)}</p>
+              <Link href={`/shop/${item.slug}`} aria-label={`View details for ${item.title}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-bold hover:text-brand-orange-dark hover:underline">View details <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            </div>
           </li>
         ))}
       </ul>
