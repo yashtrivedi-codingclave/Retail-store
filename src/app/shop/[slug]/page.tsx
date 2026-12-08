@@ -16,7 +16,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <section className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
       <Link href="/shop" className="mb-5 inline-flex min-h-11 items-center gap-2 font-bold hover:underline"><ArrowLeft size={16} aria-hidden="true" /> All merchandise</Link>
-      <div className="grid border border-brand-border md:grid-cols-[1fr_0.65fr]">
+      <div className="grid overflow-hidden rounded-lg border border-brand-border md:grid-cols-[1fr_0.65fr]">
         <div className="p-5 sm:p-8">
           <p className="mb-3 text-sm font-semibold text-brand-muted">{[item.brand, department?.label].filter(Boolean).join(" · ")}</p>
           <h1 className="font-heading text-3xl leading-tight font-black tracking-tight sm:text-4xl">{item.title}</h1>
@@ -30,7 +30,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <aside className="bg-brand-surface p-5 sm:p-8" aria-label="In-store shopping">
           <h2 className="font-heading text-2xl font-black">Find it in store</h2>
           <p className="my-3 text-sm leading-6">{store.address}<br />{store.city}</p>
-          <a href={store.phoneHref} className="inline-flex min-h-12 items-center gap-2 bg-brand-dark px-4 font-bold text-white hover:bg-brand-dark-light"><Phone size={16} aria-hidden="true" /> Call about this item</a>
+          <a href={store.phoneHref} className="inline-flex min-h-12 items-center gap-2 rounded-sm bg-brand-orange-dark px-4 font-bold text-white hover:bg-brand-orange"><Phone size={16} aria-hidden="true" /> Call about this item</a>
           <a href={store.directions} className="mt-2 flex min-h-11 items-center gap-2 font-semibold text-brand-orange-dark hover:underline"><MapPin size={16} aria-hidden="true" /> Get directions</a>
         </aside>
       </div>

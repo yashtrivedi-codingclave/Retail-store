@@ -119,24 +119,24 @@
 
 @theme {
   /* FikFis-inspired design system */
-  --color-brand-dark: #14233f;
-  --color-brand-dark-light: #243858;
-  --color-brand-orange: #b52934;
+  --color-brand-dark: #091b38;
+  --color-brand-dark-light: #203653;
+  --color-brand-orange: #b90d1c;
   --color-brand-yellow: #ffcf57;
-  --color-brand-orange-dark: #a3212c;
+  --color-brand-orange-dark: #a90917;
   --color-brand-orange-light: #fbe8e9;
   --color-brand-orange-100: #fce5c3;
   --color-brand-green: #16A34A;
   --color-brand-red: #e53e3e;
   --color-brand-bg: #ffffff;
-  --color-brand-surface: #eef0f4;
-  --color-brand-text: #14233f;
-  --color-brand-muted: #4a556a;
-  --color-brand-border: #d4dae3;
+  --color-brand-surface: #f2f4f7;
+  --color-brand-text: #091b38;
+  --color-brand-muted: #4b586c;
+  --color-brand-border: #d6dce4;
 
   /* Legacy alias for backward compat within session */
-  --color-brand-navy: #14233f;
-  --color-brand-navy-light: #243858;
+  --color-brand-navy: #091b38;
+  --color-brand-navy-light: #203653;
 }
 
 @layer base {
